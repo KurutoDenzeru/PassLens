@@ -1,4 +1,4 @@
-![PassLens](public/og.jpg)
+![PassLens](./docs/banner.webp)
 
 🌐 Dynamic comparison of the $5 Vercel Token Pass and RouterPlus Pass for DeepSeek V4.1 Flash 1214, powered by Astro, TypeScript, React, and Bun.
 
