@@ -256,6 +256,16 @@ html[data-theme="dark"] {
   display: flex;
   flex-direction: column;
 }
+.cmp::before {
+  content: "";
+  position: sticky;
+  top: 0;
+  z-index: 19;
+  flex: none;
+  height: 76px;
+  margin-bottom: -76px;
+  background: var(--bg);
+}
 .cmp__row {
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -987,6 +997,10 @@ html[data-theme="dark"] {
   }
   .ledger__row:nth-child(3) {
     display: none;
+  }
+  .cmp::before {
+    height: 66px;
+    margin-bottom: -66px;
   }
   .cmp__head {
     top: 66px;
