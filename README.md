@@ -1,4 +1,4 @@
-![Kodeverse](public/og.jpg)
+![PassLens](public/og.jpg)
 
 🌐 Dynamic comparison of the $5 Vercel Token Pass and RouterPlus Pass for DeepSeek V4.1 Flash 1214, powered by Astro, TypeScript, React, and Bun.
 
@@ -8,19 +8,19 @@
 
 ## ☁️ Deploy your own
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/KurutoDenzeru/Kodeverse)
-[![Deploy with Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/KurutoDenzeru/Kodeverse)
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/KurutoDenzeru/PassLens)
+[![Deploy with Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/KurutoDenzeru/PassLens)
 
 Set `SITE_URL` at build time to override the default canonical URL of
-`https://kode-verse.netlify.app`.
+`https://passlens.netlify.app`.
 
 ## 🚀 Getting Started
 
 Clone the repo, install deps, and boot the dev server:
 
 ```bash
-git clone https://github.com/KurutoDenzeru/Kodeverse.git
-cd Kodeverse
+git clone https://github.com/KurutoDenzeru/PassLens.git
+cd PassLens
 bun install
 bun run dev
 ```

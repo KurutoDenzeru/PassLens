@@ -1,7 +1,7 @@
 ---
 import data from "../data/deepseek.json";
 
-const DEFAULT_SITE = "https://kode-verse.netlify.app";
+const DEFAULT_SITE = "https://passlens.netlify.app";
 const SITE = import.meta.env.SITE ?? DEFAULT_SITE;
 const url = (path: string) => new URL(path, SITE).href;
 const canonical = url("/");
@@ -20,7 +20,7 @@ const keywords = [
 ];
 const modified = new Date(data.fetchedAt).toISOString();
 const socials = [
-  "https://github.com/KurutoDenzeru/Kodeverse",
+  "https://github.com/KurutoDenzeru/PassLens",
   "https://www.instagram.com/krtclcdy",
   "https://linkedin.com/in/kurtcalacday/",
 ];
@@ -39,7 +39,7 @@ const structured = {
     {
       "@type": "Organization",
       "@id": organizationId,
-      name: "Kodeverse",
+      name: "PassLens",
       url: canonical,
       logo: url("/favicon.svg"),
       sameAs: socials,
@@ -48,7 +48,7 @@ const structured = {
       "@type": "WebSite",
       "@id": websiteId,
       url: canonical,
-      name: "Kodeverse",
+      name: "PassLens",
       description,
       inLanguage: "en",
       publisher: { "@id": organizationId },
@@ -151,9 +151,9 @@ const structured = {
     <meta name="keywords" content={keywords.join(", ")} />
     <meta name="page-type" content="software" />
     <meta name="site-kind" content="software" />
-    <meta name="author" content="Kodeverse" />
-    <meta name="creator" content="Kodeverse" />
-    <meta name="publisher" content="Kodeverse" />
+    <meta name="author" content="PassLens" />
+    <meta name="creator" content="PassLens" />
+    <meta name="publisher" content="PassLens" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1" />
     <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)" />
@@ -171,7 +171,7 @@ const structured = {
     <script is:inline>
       (() => {
         let saved = null;
-        try { saved = localStorage.getItem("kodeverse.theme"); } catch {}
+        try { saved = localStorage.getItem("passlens.theme"); } catch {}
         const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
         document.documentElement.dataset.theme = dark ? "dark" : "light";
         document.documentElement.dataset.tone = dark ? "dark" : "light";
@@ -179,7 +179,7 @@ const structured = {
     </script>
 
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Kodeverse" />
+    <meta property="og:site_name" content="PassLens" />
     <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
@@ -188,12 +188,12 @@ const structured = {
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Kodeverse comparison of the $5 Vercel Token Pass and RouterPlus Pass for DeepSeek V4.1 Flash 1214" />
+    <meta property="og:image:alt" content="PassLens comparison of the $5 Vercel Token Pass and RouterPlus Pass for DeepSeek V4.1 Flash 1214" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:image:alt" content="Kodeverse comparison of the $5 Vercel Token Pass and RouterPlus Pass for DeepSeek V4.1 Flash 1214" />
+    <meta name="twitter:image:alt" content="PassLens comparison of the $5 Vercel Token Pass and RouterPlus Pass for DeepSeek V4.1 Flash 1214" />
 
     <link rel="preconnect" href="https://api.fonts.coollabs.io" crossorigin />
     <link

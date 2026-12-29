@@ -11,7 +11,7 @@ You can fork this repo by clicking the fork button in the top right corner of th
 2. Clone the repository.
 
 ```bash
-git clone https://github.com/KurutoDenzeru/Kodeverse.git
+git clone https://github.com/KurutoDenzeru/PassLens.git
 ```
 
 3. Install dependencies using Bun.

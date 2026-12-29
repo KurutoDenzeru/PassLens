@@ -1,6 +1,6 @@
 // DeepSeek month calculator. Client island so the sliders use the shadcn/ui
 // Base UI Slider primitive. It follows live vendor refreshes through the
-// kodeverse:figures event the page script dispatches.
+// passlens:figures event the page script dispatches.
 import { useEffect, useState } from "react";
 
 import { Slider } from "@/components/ui/slider";
@@ -52,8 +52,8 @@ export function Calculator({
       const detail = (event as CustomEvent<CalcFigures>).detail;
       if (detail) setFig(detail);
     };
-    window.addEventListener("kodeverse:figures", onFigures);
-    return () => window.removeEventListener("kodeverse:figures", onFigures);
+    window.addEventListener("passlens:figures", onFigures);
+    return () => window.removeEventListener("passlens:figures", onFigures);
   }, []);
 
   const peakBill =

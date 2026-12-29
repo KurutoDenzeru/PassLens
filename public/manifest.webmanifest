@@ -1,6 +1,6 @@
 {
-  "name": "Kodeverse: Vercel Token Pass vs RouterPlus Pass for DeepSeek",
-  "short_name": "Kodeverse",
+  "name": "PassLens: Vercel Token Pass vs RouterPlus Pass for DeepSeek",
+  "short_name": "PassLens",
   "description": "Dated comparison of the $5 Vercel Token Pass and RouterPlus Pass for DeepSeek V4.1 Flash 1214.",
   "start_url": "/",
   "display": "standalone",

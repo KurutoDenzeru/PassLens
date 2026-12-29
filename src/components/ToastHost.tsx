@@ -1,4 +1,4 @@
-// Toast island: listens for kodeverse:toast events from the page script and
+// Toast island: listens for passlens:toast events from the page script and
 // shows them through the shadcn/ui Base UI Toaster.
 import { useEffect } from "react";
 
@@ -20,8 +20,8 @@ export function ToastHost() {
         type: detail.type || "info",
       });
     };
-    window.addEventListener("kodeverse:toast", onToast);
-    return () => window.removeEventListener("kodeverse:toast", onToast);
+    window.addEventListener("passlens:toast", onToast);
+    return () => window.removeEventListener("passlens:toast", onToast);
   }, []);
 
   return <Toaster timeout={4500} limit={2} />;
