@@ -51,6 +51,8 @@ export interface Tier {
 
 export interface DeepseekData {
   fetchedAt: string;
+  /** First read stamp, kept across refreshes so datePublished stays fixed. */
+  publishedAt?: string;
   checked: string;
   model: {
     name: string;

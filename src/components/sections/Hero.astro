@@ -6,6 +6,7 @@ import { Progress } from "@/components/ui/progress";
 import { Separator } from "@/components/ui/separator";
 import data from "../../data/deepseek.json";
 import type { Pass } from "@/lib/deepseek";
+import { AUTHOR_NAME } from "@/lib/site";
 import { usdLabel } from "@/lib/vendor";
 
 const passes = ["routerplus", "vercel", "openkodo"].map(
@@ -33,8 +34,14 @@ const width = (pass: Pass): number => Math.round((pass.peakValue / maxPeak) * 10
   <div class="wrap">
     <div class="hero-text grid hero__grid">
       <div class="hero__text span-6">
-        <p class="hero__kicker">DeepSeek V4.1 Flash 1214 · Three passes from $4.9</p>
+        <p class="hero__kicker">Analysis · DeepSeek V4.1 Flash 1214 · Three passes from $4.9</p>
         <h1 id="hero-h">RouterPlus, Vercel, and OpenKodo Lite for DeepSeek</h1>
+        <p class="hero__byline">
+          By {AUTHOR_NAME} · Updated{" "}
+          <time datetime={new Date(data.fetchedAt).toISOString()}>
+            <span data-bind="checked">{data.checked}</span>
+          </time>
+        </p>
         <p class="hero__lead">
           RouterPlus gives $125 of DeepSeek usage. Vercel gives $100. OpenKodo Lite gives $40 plus
           GLM, Kimi, and Hunyuan. All start near $5 a month.
@@ -43,6 +50,12 @@ const width = (pass: Pass): number => Math.round((pass.peakValue / maxPeak) * 10
           <Button variant="default" href="#passes">Compare the passes</Button>
           <Button variant="ghost" href="#calculator">Cost your month</Button>
         </div>
+        <p class="hero__tags">
+          <span>Topics</span>
+          <a href="#passes">DeepSeek pass comparison</a>
+          <a href="#calculator">DeepSeek cost calculator</a>
+          <a href="#method">Peak hours and rates</a>
+        </p>
       </div>
 
       <Card className="hero-compare span-6 start-7" aria-label="Passes at a glance">

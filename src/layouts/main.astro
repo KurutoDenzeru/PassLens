@@ -1,35 +1,35 @@
 ---
 import data from "../data/deepseek.json";
+import {
+  AUTHOR_NAME,
+  AUTHOR_URL,
+  DEFAULT_SITE,
+  SITE_KEYWORDS,
+  SITE_SECTION,
+  SITE_TITLE,
+  siteDescription,
+} from "../lib/site";
 
-const DEFAULT_SITE = "https://passlens.netlify.app";
 const SITE = import.meta.env.SITE ?? DEFAULT_SITE;
 const url = (path: string) => new URL(path, SITE).href;
 const canonical = url("/");
 const ogImage = url("/og.jpg");
-const title = "PassLens: RouterPlus, Vercel vs OpenKodo Lite for DeepSeek";
-const description =
-  "Compare RouterPlus Pass, Vercel Token Pass, and OpenKodo Lite for DeepSeek V4.1 Flash 1214: usage, caps, speed, cache hit rate, and price.";
-const keywords = [
-  "RouterPlus Pass",
-  "Vercel Token Pass",
-  "OpenKodo Lite",
-  "OpenKodo pricing",
-  "DeepSeek V4.1 Flash",
-  "DeepSeek pricing",
-  "DeepSeek coding plan",
-  "AI coding subscription",
-  "RouterPlus vs Vercel vs OpenKodo",
-];
+const title = SITE_TITLE;
+const description = siteDescription(data.checked);
+const keywords = SITE_KEYWORDS;
+const published = new Date(data.publishedAt ?? data.fetchedAt).toISOString();
 const modified = new Date(data.fetchedAt).toISOString();
 const socials = [
   "https://github.com/KurutoDenzeru/PassLens",
   "https://www.instagram.com/krtclcdy",
-  "https://linkedin.com/in/kurtcalacday/",
+  AUTHOR_URL,
 ];
 
 const organizationId = url("/#org");
+const authorId = url("/#author");
 const websiteId = url("/#site");
 const webpageId = url("/#page");
+const articleId = url("/#article");
 const datasetId = url("/#data");
 const productsId = url("/#products");
 const vercelPass = data.passes.find((p) => p.id === "vercel")!;
@@ -48,6 +48,13 @@ const structured = {
       sameAs: socials,
     },
     {
+      "@type": "Person",
+      "@id": authorId,
+      name: AUTHOR_NAME,
+      url: AUTHOR_URL,
+      worksFor: { "@id": organizationId },
+    },
+    {
       "@type": "WebSite",
       "@id": websiteId,
       url: canonical,
@@ -63,9 +70,34 @@ const structured = {
       name: title,
       description,
       isPartOf: { "@id": websiteId },
+      datePublished: published,
       dateModified: modified,
+      author: { "@id": authorId },
       primaryImageOfPage: { "@type": "ImageObject", url: ogImage, width: 1200, height: 630 },
       mainEntity: { "@id": productsId },
+      about: [
+        { "@type": "Thing", name: "RouterPlus Pass" },
+        { "@type": "Thing", name: "Vercel Token Pass" },
+        { "@type": "Thing", name: "OpenKodo Lite" },
+        { "@type": "Thing", name: "DeepSeek V4.1 Flash 1214" },
+      ],
+    },
+    {
+      "@type": "Article",
+      "@id": articleId,
+      headline: title,
+      description,
+      url: canonical,
+      mainEntityOfPage: { "@id": webpageId },
+      datePublished: published,
+      dateModified: modified,
+      inLanguage: "en",
+      articleSection: SITE_SECTION,
+      keywords,
+      isAccessibleForFree: true,
+      author: { "@id": authorId },
+      publisher: { "@id": organizationId },
+      image: [ogImage],
       about: [
         { "@type": "Thing", name: "RouterPlus Pass" },
         { "@type": "Thing", name: "Vercel Token Pass" },
@@ -174,7 +206,7 @@ const structured = {
     <meta name="keywords" content={keywords.join(", ")} />
     <meta name="page-type" content="software" />
     <meta name="site-kind" content="software" />
-    <meta name="author" content="PassLens" />
+    <meta name="author" content={AUTHOR_NAME} />
     <meta name="creator" content="PassLens" />
     <meta name="publisher" content="PassLens" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -186,6 +218,7 @@ const structured = {
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="x-default" href={canonical} />
     <link rel="alternate" hreflang="en" href={canonical} />
+    <link rel="alternate" type="application/rss+xml" title="PassLens RSS feed" href={url("/rss.xml")} />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/favicon.svg" />
@@ -201,9 +234,16 @@ const structured = {
       })();
     </script>
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content="article" />
     <meta property="og:site_name" content="PassLens" />
     <meta property="og:locale" content="en_US" />
+    <meta property="article:published_time" content={published} />
+    <meta property="article:modified_time" content={modified} />
+    <meta property="article:author" content={AUTHOR_NAME} />
+    <meta property="article:section" content={SITE_SECTION} />
+    {keywords.map((keyword) => (
+      <meta property="article:tag" content={keyword} />
+    ))}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />

@@ -13,12 +13,19 @@ const nameOf = (p: (typeof frontier)[number]): string =>
   p.vendor === "OpenKodo"
     ? "OpenKodo Lite"
     : p.vendor + (p.label.endsWith(" Plus") ? " Plus" : p.label.endsWith(" Max") ? " Max" : "");
+const iconOf = (vendor: string): string =>
+  vendor === "Vercel"
+    ? "/assets/icons/vercel.svg"
+    : vendor === "OpenKodo"
+      ? "/assets/icons/openkodo.svg"
+      : "/assets/icons/routerplus.png";
 const xPct = (price: number) => ((prices.indexOf(price) + 0.5) / prices.length) * 100;
 const yPct = (multiple: number) => (multiple / yMax) * 100;
 
 const points = frontier.map((p) => ({
   ...p,
   name: nameOf(p),
+  icon: iconOf(p.vendor),
   multipleLabel: Math.round(p.multiple) + "x",
   x: xPct(p.price),
   y: yPct(p.multiple),
@@ -40,7 +47,7 @@ const aria =
     </div>
     <ul class="pareto__frontier" aria-label="Passes on the frontier">
       {rankedFrontier.map((p) => (
-        <li>{p.name} ${p.price} · {p.multipleLabel}</li>
+        <li><img src={p.icon} alt="" width="14" height="14" />{p.name} ${p.price} · {p.multipleLabel}</li>
       ))}
     </ul>
   </div>
@@ -74,7 +81,9 @@ const aria =
           class={`pareto__point pareto__point--${p.vendor.toLowerCase()} pareto__point--${p.id}${p.onFrontier ? " is-frontier" : " is-dominated"}`}
           style={`left:${p.x.toFixed(1)}%;bottom:${p.y.toFixed(1)}%`}
         >
-          <i class="pareto__dot"></i>
+          <span class="pareto__marker">
+            <img src={p.icon} alt="" width="16" height="16" />
+          </span>
           <span class="pareto__label">
             <span class="pareto__label-full">{p.name} · {p.multipleLabel}</span>
             <span class="pareto__label-short">${p.price} · {p.multipleLabel}</span>
@@ -91,8 +100,8 @@ const aria =
   </div>
 
   <div class="pareto__legend">
-    <span><i class="pareto__key pareto__key--frontier"></i>Filled: on the frontier</span>
-    <span><i class="pareto__key pareto__key--dominated"></i>Hollow: dominated on price and value per dollar</span>
+    <span><i class="pareto__key pareto__key--frontier"></i>Solid ring: on the frontier</span>
+    <span><i class="pareto__key pareto__key--dominated"></i>Dashed ring: dominated on price and value per dollar</span>
     <span>X axis: monthly price. Y axis: peak-rate value per dollar.</span>
   </div>
 

@@ -560,43 +560,6 @@ html:not([data-motion="off"]) .card {
     transition-duration: 180ms;
   }
 }
-.frame {
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--surface);
-  border-radius: var(--r-lg);
-  border: 1px solid var(--line);
-  padding: clamp(var(--s-4), 4vw, var(--s-7));
-}
-.frame::before {
-  content: "";
-  flex: none;
-  width: 0;
-  padding-top: var(--ratio, 0px);
-}
-.frame > :not(.frame__fx) {
-  position: relative;
-  max-width: 100%;
-  min-width: 0;
-}
-.frame--split {
-  --ratio: 80%;
-}
-.frame > .frame__fx {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-}
-@media (max-width: 639px) {
-  .frame--split {
-    --ratio: 100%;
-  }
-}
-
 /* ---------- logo, mark and badge ---------- */
 .nav__logo {
   display: inline-flex;
@@ -694,6 +657,7 @@ html:not([data-motion="off"]) .card {
 .socials a {
   display: inline-grid;
   place-items: center;
+  justify-content: center;
   width: 36px;
   height: 36px;
   border-radius: 999px;
