@@ -1,0 +1,65 @@
+---
+import { Button } from "@/components/ui/button";
+import { MethodFaq } from "@/components/MethodFaq";
+
+const hours = Array.from({ length: 24 }, (_, hour) => ({
+  hour,
+  peak: (hour >= 1 && hour < 4) || (hour >= 6 && hour < 10),
+}));
+---
+
+<section class="section" id="method" aria-labelledby="method-h">
+  <div class="wrap">
+    <div class="grid grid--top">
+      <div class="span-5">
+        <div class="section-head">
+          <h2 id="method-h">Pass comparison method</h2>
+        </div>
+        <p class="method-lead">Both passes bill DeepSeek at list prices, on different rate bases.</p>
+        <MethodFaq client:load />
+      </div>
+      <div class="span-6 start-7">
+        <div class="frame frame--split" data-visual>
+          <div class="frame__fx" data-fx="gradient-mesh" data-fx-seed="4821" data-fx-params='{"speed":0.05,"calm":0.8,"calmX":0.5,"calmY":0.5,"lines":0,"tint":0.5}' aria-hidden="true"></div>
+          <div class="ui ui-panel rate-card">
+            <Button className="rate-card__reset" variant="ghost" size="icon" type="button" data-rate-reset aria-label="Reset to the current UTC hour" data-tooltip="Reset to now">
+              <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4.5h4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </Button>
+            <div class="rate-card__head">
+              <span class="rate-card__title"><img src="/assets/icons/deepseek.svg" alt="DeepSeek logo" width="24" height="24">DeepSeek V4.1 Flash 1214</span>
+              <span class="rate-card__meta">USD per 1M tokens</span>
+            </div>
+            <table class="rate-table">
+              <thead>
+                <tr>
+                  <th scope="col">Token</th>
+                  <th scope="col" class="rate-table__sel">DeepSeek API<span data-rate-selected-label>Now</span></th>
+                  <th scope="col">Vercel<span>off-peak, 24/7</span></th>
+                  <th scope="col">RouterPlus<span>peak, all day</span></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Input</th><td class="rate-table__sel" data-bind="rate-sel-input">$0.15</td><td data-bind="rate-off-input">$0.15</td><td data-bind="rate-peak-input">$0.30</td></tr>
+                <tr><th scope="row">Cached</th><td class="rate-table__sel" data-bind="rate-sel-cached">$0.003</td><td data-bind="rate-off-cached">$0.003</td><td data-bind="rate-peak-cached">$0.006</td></tr>
+                <tr><th scope="row">Output</th><td class="rate-table__sel" data-bind="rate-sel-output">$0.60</td><td data-bind="rate-off-output">$0.60</td><td data-bind="rate-peak-output">$1.20</td></tr>
+              </tbody>
+            </table>
+            <div class="rate-clock">
+              <div class="rate-clock__head">
+                <span>DeepSeek peak hours, UTC</span>
+                <span data-rate-state aria-live="polite">Now</span>
+              </div>
+              <div class="rate-clock__bars" data-hour-bars role="slider" tabindex="0" aria-label="Preview DeepSeek list rates at a weekday UTC hour" aria-valuemin="0" aria-valuemax="23" aria-valuenow="0">
+                {hours.map(({ hour, peak }) => (
+                  <i data-hour={hour} class={peak ? "is-peak" : ""}></i>
+                ))}
+              </div>
+              <div class="rate-clock__axis"><span>00h</span><span>06h</span><span>12h</span><span>18h</span><span>24h</span></div>
+            </div>
+            <p class="rate-card__note">Drag the bar to preview a weekday UTC hour. The table shows DeepSeek list rates at that hour. Reset returns to now.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

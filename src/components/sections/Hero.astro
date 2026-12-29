@@ -1,0 +1,100 @@
+---
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Progress } from "@/components/ui/progress";
+import { Separator } from "@/components/ui/separator";
+import data from "../../data/deepseek.json";
+import type { Pass } from "@/lib/deepseek";
+import { usdLabel } from "@/lib/vendor";
+
+const vercel = data.passes.find((pass) => pass.id === "vercel")!;
+const routerplus = data.passes.find((pass) => pass.id === "routerplus")!;
+const maxPeak = Math.max(vercel.peakValue, routerplus.peakValue);
+
+const capLabel = (pass: Pass): string =>
+  pass.fiveHourPct == null
+    ? "no five-hour cap"
+    : `${Math.round(pass.fiveHourPct * 100)}% five-hour cap`;
+
+const availability = (pass: Pass): string =>
+  pass.id === "routerplus" && pass.availability.startsWith("Paused") ? "Paused" : "Open";
+
+const width = (pass: Pass): number => Math.round((pass.peakValue / maxPeak) * 100);
+---
+
+<section class="hero hero--split" data-enter aria-labelledby="hero-h">
+  <div class="wrap">
+    <div class="hero-text grid hero__grid">
+      <div class="hero__text span-6">
+        <p class="hero__kicker">DeepSeek V4.1 Flash 1214 · $5 a month</p>
+        <h1 id="hero-h">Vercel Token Pass vs RouterPlus Pass for DeepSeek</h1>
+        <p class="hero__lead">
+          Vercel Token Pass gives up to $100 of usage. RouterPlus gives $125. Both cover the
+          same DeepSeek model for $5 a month.
+        </p>
+        <div class="btn-row">
+          <Button variant="default" href="#passes">Compare the passes</Button>
+          <Button variant="ghost" href="#calculator">Cost your month</Button>
+        </div>
+      </div>
+
+      <Card className="hero-compare span-6 start-7" aria-label="Passes at a glance">
+        <CardHeader>
+          <CardTitle>
+            <img src="/assets/icons/deepseek.svg" alt="" width={22} height={22} />
+            {data.model.name}
+          </CardTitle>
+          <CardDescription>
+            Checked <span data-bind="checked">{data.checked}</span>
+          </CardDescription>
+        </CardHeader>
+        <Separator />
+        <CardContent>
+          <p class="live-peak" data-live-peak>
+            <span class="live-dot" aria-hidden="true"></span>
+            <span data-live-text>Checking peak hours in UTC</span>
+          </p>
+
+          <div class="hero-compare__passes">
+            <article class="hero-compare__pass">
+              <div class="hero-compare__name">
+                <img src="/assets/icons/vercel.svg" alt="" width={20} height={20} />
+                {vercel.label}
+              </div>
+              <div class="hero-compare__value">
+                <span data-bind="vercel-peak">{usdLabel(vercel.peakValue)}</span>
+                <span>for {usdLabel(vercel.price)}</span>
+              </div>
+              <Progress value={width(vercel)} bindWidth="vercel" aria-hidden="true" />
+              <p class="hero-compare__note">
+                <Badge>
+                  <span data-bind="vercel-avail">{availability(vercel)}</span>
+                </Badge>
+                <span>{capLabel(vercel)}</span>
+              </p>
+            </article>
+
+            <article class="hero-compare__pass hero-compare__pass--routerplus">
+              <div class="hero-compare__name">
+                <img src="/assets/icons/routerplus.png" alt="" width={20} height={20} />
+                {routerplus.label}
+              </div>
+              <div class="hero-compare__value">
+                <span data-bind="routerplus-peak">{usdLabel(routerplus.peakValue)}</span>
+                <span>for {usdLabel(routerplus.price)}</span>
+              </div>
+              <Progress value={width(routerplus)} bindWidth="routerplus" aria-hidden="true" />
+              <p class="hero-compare__note">
+                <Badge variant="muted">
+                  <span data-bind="routerplus-avail">{availability(routerplus)}</span>
+                </Badge>
+                <span>{capLabel(routerplus)}</span>
+              </p>
+            </article>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  </div>
+</section>

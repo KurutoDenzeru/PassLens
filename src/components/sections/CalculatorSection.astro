@@ -1,0 +1,33 @@
+---
+import { Calculator } from "@/components/Calculator";
+import data from "../../data/deepseek.json";
+
+const model = data.model;
+const example = data.exampleMonth;
+const vercel = data.passes.find((pass) => pass.id === "vercel")!;
+const routerplus = data.passes.find((pass) => pass.id === "routerplus")!;
+const figures = {
+  peak: model.ratesPeak,
+  off: model.ratesOffPeak,
+  vercelLimit: vercel.offPeakValue,
+  routerplusLimit: routerplus.peakValue,
+};
+---
+
+<section class="section ground-inverse" id="calculator" aria-labelledby="calc-h">
+  <div class="wrap">
+    <div class="grid grid--top calc-grid">
+      <div class="span-5 calc-copy">
+        <div class="section-head">
+          <h2 id="calc-h">DeepSeek month calculator</h2>
+        </div>
+        <p class="calc-lead">Set a month of tokens. The direct API bill uses DeepSeek list rates; each pass shows how much of the month it covers.</p>
+        <p><a class="link" href="#method">Read the method</a></p>
+      </div>
+
+      <div class="span-6 start-7 calc-card">
+        <Calculator client:load example={example} figures={figures} />
+      </div>
+    </div>
+  </div>
+</section>
