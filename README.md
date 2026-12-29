@@ -15,30 +15,6 @@
 Set `SITE_URL` at build time to override the default canonical URL of
 `https://kode-verse.netlify.app`.
 
-## ✨ Features
-
-- **Pass comparison** — Side-by-side table for Vercel Token Pass and RouterPlus Pass on DeepSeek V4.1 Flash 1214.
-- **Peak and off-peak rates** — Draggable 24-hour bar and rate table for both billing bases.
-- **Pareto frontier** — Allowance comparison across pass sizes and limits.
-- **Monthly calculator** — Set a token volume and compare coverage across both passes.
-- **Speed, cache and quantization** — TTFT, throughput, cache hit rate, precision, and hosting rows.
-- **Dynamic figures** — Refresh from the vendor docs through the read relay, with a changelog dialog.
-- **Responsive design** — Floating dock navigation, dark and light themes, compact on mobile.
-- **Accessible UI** — Keyboard focus, ARIA labels, reduced-motion support, and semantic headings.
-- **SEO ready** — Canonical tags, Open Graph and Twitter cards, manifest, sitemap, robots, and JSON-LD.
-- **Open Source** — MIT licensed; customize and deploy your own version freely.
-
-## 🧱 Tech Stack
-
-- [Astro](https://astro.build/): Static site generator for fast, content-focused pages.
-- [React](https://react.dev/): Interactive comparison components and filters.
-- [TypeScript](https://www.typescriptlang.org/): Strongly typed source and vendor parsers.
-- [Tailwind CSS](https://tailwindcss.com/): Utility styles for UI components.
-- [Base UI](https://base-ui.com/): Accessible primitives for sliders, dialogs, and menus.
-- [Oxc](https://oxc.rs/): Linting and formatting through Oxlint and Oxfmt.
-- [Vitest](https://vitest.dev/): Unit tests for parsers, compare math, and refreshes.
-- [Bun](https://bun.sh/): Package manager and script runner.
-
 ## 🚀 Getting Started
 
 Clone the repo, install deps, and boot the dev server:
