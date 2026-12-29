@@ -107,6 +107,8 @@
       "maxOutputTokens": 1048576,
       "tokensPerMinute": null,
       "route": "Wafer, the Token Pass provider",
+      "hosting": "Served by Wafer, a non-Vercel provider",
+      "quantization": "Not published by Vercel; OpenRouter lists the Wafer endpoint as mxfp4",
       "source": "https://vercel.com/ai-gateway/models/providers/wafer",
       "metricsSource": "https://vercel.com/ai-gateway/models/deepseek/deepseek-v4.1-flash-1214",
       "modelSource": "https://vercel.com/ai-gateway/models/deepseek/deepseek-v4.1-flash-1214"
@@ -122,6 +124,8 @@
       "maxOutputTokens": 944000,
       "tokensPerMinute": 6000000,
       "route": "RouterPlus gateway, 4 providers listed",
+      "hosting": "RouterPlus zero-retention endpoints, DeepSeek official weights",
+      "quantization": "FP8 weights with FP4 routed experts, native precision",
       "source": "https://news.sulat.com/2026/12/29/routerplus-deepseek-pass/",
       "modelSource": "https://app.routerplus.com/models/deepseek/deepseek-v4.1-flash-1214"
     }
@@ -136,6 +140,18 @@
     "routerplusVsVercel": "https://routerplus.com/deepseek-pass/vs-vercel-token-pass/",
     "routerplusModel": "https://app.routerplus.com/models/deepseek/deepseek-v4.1-flash-1214",
     "routerplusSpeedTest": "https://news.sulat.com/2026/12/29/routerplus-deepseek-pass/",
-    "deepseekPricing": "https://api-docs.deepseek.com/quick_start/pricing"
+    "openrouterWafer": "https://openrouter.ai/deepseek/deepseek-v4.1-flash-1214/providers",
+    "deepseekPricing": "https://api-docs.deepseek.com/quick_start/pricing",
+    "vercelBilling": "https://vercel.com/docs/ai-gateway/token-pass/billing",
+    "vercelRouting": "https://vercel.com/docs/ai-gateway/token-pass/models-and-routing",
+    "vercelCaching": "https://vercel.com/docs/ai-gateway/models-and-providers/automatic-caching",
+    "vercelZdr": "https://vercel.com/docs/ai-gateway/security-and-compliance/zdr",
+    "vercelUptime": "https://vercel.com/docs/ai-gateway/models-and-providers/uptime",
+    "vercelEndpointsApi": "https://ai-gateway.vercel.sh/v1/models/deepseek/deepseek-v4.1-flash-1214/endpoints",
+    "routerplusSecurity": "https://routerplus.com/security/",
+    "routerplusCaching": "https://routerplus.com/prompt-caching/",
+    "routerplusCompat": "https://app.routerplus.com/docs/compat",
+    "routerplusRouting": "https://app.routerplus.com/docs/routing",
+    "routerplusSupport": "https://routerplus.com/contact/"
   }
 }

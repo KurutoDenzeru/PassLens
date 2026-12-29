@@ -154,9 +154,49 @@ const figures = {
               <div class="cmp__opt start-9" role="cell"><span class="cmp__val"><span data-bind="routerplus-avail">Paused</span><small>Existing passes keep working and renew</small></span></div>
             </div>
             <div class="cmp__row" role="row">
+              <div class="cmp__feat" role="rowheader">Quantization &amp; hosting</div>
+              <div class="cmp__opt start-5" role="cell"><span class="cmp__val">Served by Wafer<small>Non-Vercel provider. Vercel publishes no weight format; <a href={data.sources.openrouterWafer} target="_blank" rel="noreferrer">OpenRouter lists mxfp4</a>.</small></span></div>
+              <div class="cmp__opt start-9" role="cell"><span class="cmp__val">FP8 weights, FP4 routed experts<small>Native precision from DeepSeek official weights, on RouterPlus zero-retention endpoints.</small></span></div>
+            </div>
+            <div class="cmp__row" role="row">
+              <div class="cmp__feat" role="rowheader">Data retention &amp; training</div>
+              <div class="cmp__opt start-5" role="cell"><span class="cmp__val">Zero data retention included<small>Prompts are not used for training. <a href={data.sources.vercelZdr} target="_blank" rel="noreferrer">Fallback providers</a> are not guaranteed ZDR unless team-wide ZDR is on. The ZDR fee is waived while pass credit remains.</small></span></div>
+              <div class="cmp__opt start-9" role="cell"><span class="cmp__val">ZDR routes only, no prompt logs<small>Pass requests run only on zero-retention endpoints (3 of 4 listed; Bitdeer is excluded). <a href={data.sources.routerplusSecurity} target="_blank" rel="noreferrer">RouterPlus</a> turned request logging off on December 26, 2026.</small></span></div>
+            </div>
+            <div class="cmp__row" role="row">
+              <div class="cmp__feat" role="rowheader">Regions &amp; residency</div>
+              <div class="cmp__opt start-5" role="cell"><span class="cmp__val">US only<small>Wafer inference zone is <code>geo-us</code>, with US provider residency. No per-region latency published.</small></span></div>
+              <div class="cmp__opt start-9" role="cell"><span class="cmp__val">Provider region: default<small>RouterPlus production regions include US and India. Model page lists provider region as default. No per-region latency published.</small></span></div>
+            </div>
+            <div class="cmp__row" role="row">
+              <div class="cmp__feat" role="rowheader">Prompt caching</div>
+              <div class="cmp__opt start-5" role="cell"><span class="cmp__val">Implicit, 98% off cached input<small>DeepSeek caches repeated prefixes automatically. Cached input is $0.003 vs $0.15 per 1M. <code>x-session-affinity</code> keeps cache locality. See <a href={data.sources.vercelCaching} target="_blank" rel="noreferrer">caching rules</a>.</small></span></div>
+              <div class="cmp__opt start-9" role="cell"><span class="cmp__val">Provider-side, 98% off cached input<small>Cached input is $0.006 vs $0.30 per 1M. Same route first, session IDs passed through, and waits up to 5 s before moving. See <a href={data.sources.routerplusCaching} target="_blank" rel="noreferrer">prompt caching</a>.</small></span></div>
+            </div>
+            <div class="cmp__row" role="row">
               <div class="cmp__feat" role="rowheader">Cache hit rate</div>
               <div class="cmp__opt start-5" role="cell"><span class="cmp__val">{data.speed.vercel.cacheHitRatePct}% on Wafer<small>Measured by Vercel AI Gateway for the 1214 model</small></span></div>
               <div class="cmp__opt start-9" role="cell"><span class="cmp__val">Not published<small>{data.speed.routerplus.cacheNote}; cache reads reported as cached tokens</small></span></div>
+            </div>
+            <div class="cmp__row" role="row">
+              <div class="cmp__feat" role="rowheader">Unlock &amp; renewal</div>
+              <div class="cmp__opt start-5" role="cell"><span class="cmp__val">No initial unlock cap<small>Pro prorates the first charge and allowance for days left. Hobby pays the full month. Resets each billing period with no rollover; cancel runs to period end with no refund. See <a href={data.sources.vercelBilling} target="_blank" rel="noreferrer">billing</a>.</small></span></div>
+              <div class="cmp__opt start-9" role="cell"><span class="cmp__val">20% max in first 24 hours<small>Upgrade starts at once and adds leftover usage. Smaller plan starts at renewal. No rollover at renewal. Cancel runs to paid month end. See <a href={data.sources.routerplusTerms} target="_blank" rel="noreferrer">pass terms</a>.</small></span></div>
+            </div>
+            <div class="cmp__row" role="row">
+              <div class="cmp__feat" role="rowheader">Routing &amp; fallback</div>
+              <div class="cmp__opt start-5" role="cell"><span class="cmp__val">Token Pass first, then fallback<small>Standard keys fail over to AI Gateway credits. Scoped keys never fail over. Pin 1214 or use the alias that follows the latest snapshot. See <a href={data.sources.vercelRouting} target="_blank" rel="noreferrer">routing</a>.</small></span></div>
+              <div class="cmp__opt start-9" role="cell"><span class="cmp__val">No silent model substitution<small>Exact pass model ID. Fails over across zero-retention providers. Routing-policy keys use credit, not the pass. See <a href={data.sources.routerplusRouting} target="_blank" rel="noreferrer">routing</a>.</small></span></div>
+            </div>
+            <div class="cmp__row" role="row">
+              <div class="cmp__feat" role="rowheader">API features</div>
+              <div class="cmp__opt start-5" role="cell"><span class="cmp__val">OpenAI, Anthropic, Responses<small>Tools, parallel tool calls, vision, structured output, reasoning. No batch on Wafer. Fast variants are not covered by the pass.</small></span></div>
+              <div class="cmp__opt start-9" role="cell"><span class="cmp__val">OpenAI, Anthropic; Responses preview<small>Tools, vision, structured output, reasoning. Chat requests up to 32 MB on the pass. Batch, paid server tools, and routing-policy keys use credit. See <a href={data.sources.routerplusCompat} target="_blank" rel="noreferrer">compatibility</a>.</small></span></div>
+            </div>
+            <div class="cmp__row" role="row">
+              <div class="cmp__feat" role="rowheader">Reliability &amp; support</div>
+              <div class="cmp__opt start-5" role="cell"><span class="cmp__val">99.99% uptime, last 24h<small>Live uptime and status per model, measured from gateway traffic. Support through the dashboard. No fleet-wide SLA is published. See <a href={data.sources.vercelUptime} target="_blank" rel="noreferrer">uptime</a> and <a href={data.sources.vercelEndpointsApi} target="_blank" rel="noreferrer">endpoints API</a>.</small></span></div>
+              <div class="cmp__opt start-9" role="cell"><span class="cmp__val">99.63–99.94% provider uptime<small>24h figures on the model page for zero-retention providers. Support is by <a href={data.sources.routerplusSupport} target="_blank" rel="noreferrer">contact form</a>. SLAs are by contract. No RouterPlus status page found.</small></span></div>
             </div>
             <div class="cmp__row" role="row">
               <div class="cmp__feat" role="rowheader">First token / latency</div>
@@ -181,6 +221,7 @@ const figures = {
           </div>
           <p class="cmp__sources">
             Speed figures checked {data.speed.checked}: Vercel <a href={data.sources.vercelWafer} target="_blank" rel="noreferrer">Wafer provider page</a> and <a href={data.sources.vercelModel} target="_blank" rel="noreferrer">model page</a>; RouterPlus <a href={data.sources.routerplusModel} target="_blank" rel="noreferrer">model page</a> and <a href={data.sources.routerplusSpeedTest} target="_blank" rel="noreferrer">Sulat speed test</a>.
+            Pass terms checked December 29, 2026. Cache TTL and minimum prompt length are provider-set and not published.
           </p>
           <ParetoChart />
         </div>
