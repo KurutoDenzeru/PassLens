@@ -939,7 +939,11 @@ html[data-theme="dark"] {
   overflow: visible;
 }
 .cmp__head {
-  border-bottom: 0;
+  position: sticky;
+  top: 76px;
+  z-index: 20;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line-strong);
 }
 @media (max-width: 1023px) {
   .limits .panel {
@@ -983,6 +987,9 @@ html[data-theme="dark"] {
   }
   .ledger__row:nth-child(3) {
     display: none;
+  }
+  .cmp__head {
+    top: 66px;
   }
   .cmp__head .cmp__opt {
     padding-bottom: 12px;
