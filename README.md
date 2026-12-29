@@ -76,8 +76,8 @@ src/
   lib/                      # Compare math, parsers, refresh, changelog
   pages/                    # Homepage, robots, sitemap
 public/
-  assets/                   # Design-taste CSS, JS, and brand icons
-  styles/                   # Page styles
+  assets/icons/             # Brand icons and credits
+  styles/                   # Base tokens and page styles
   og.jpg                    # 1200x630 Open Graph image
   favicon.svg               # Site icon
 scripts/                    # Update, verify, smoke, serve, read relay
