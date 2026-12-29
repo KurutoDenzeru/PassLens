@@ -2,7 +2,6 @@
 
 🌐 Dynamic comparison of the $5 Vercel Token Pass and RouterPlus Pass for DeepSeek V4.1 Flash 1214, powered by Astro, TypeScript, React, and Bun.
 
-[![Live site](https://shieldcn.dev/badge/live-kode--verse.netlify.app-ad4f2d.svg?variant=branded&size=xs&logo=netlify)](https://kode-verse.netlify.app/)
 [![Astro](https://shieldcn.dev/badge/Astro-7-ff5d01.svg?variant=branded&size=xs&logo=astro)](https://astro.build/)
 [![TypeScript](https://shieldcn.dev/badge/TypeScript-strict-3178c6.svg?variant=branded&size=xs&logo=typescript)](https://www.typescriptlang.org/)
 [![License: MIT](https://shieldcn.dev/badge/license-MIT-2563eb.svg?variant=branded&size=xs&logo=opensourceinitiative)](LICENSE)
