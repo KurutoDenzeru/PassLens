@@ -31,6 +31,36 @@ export interface RouterPlusFacts {
   precision: string;
 }
 
+export interface OpenKodoPlansFacts {
+  price: number;
+  annualPrice: number;
+  peakValue: number;
+  offPeakValue: number;
+  fiveHourPct: number;
+  sevenDayPct: number;
+  fiveHourPeakValue: number;
+  sevenDayPeakValue: number;
+  concurrency: number;
+  rpm: number;
+  apiKeys: number;
+  contextTokens: number;
+  maxOutputTokens: number;
+  rates: VendorRates;
+  ratesOffPeak: VendorRates;
+  zeroDataRetention: boolean;
+}
+
+export interface OpenKodoStatusFacts {
+  ttftSeconds: number;
+  throughputTps: number;
+  uptime30dPct: number;
+  incidents90d: number;
+}
+
+export interface OpenKodoFacts extends OpenKodoPlansFacts {
+  status: OpenKodoStatusFacts;
+}
+
 export interface VendorFacts {
   vercel: VercelFacts;
   routerplus: RouterPlusFacts;
@@ -153,8 +183,164 @@ export function parseRouterPlusDocs(passMd: string, vsMd: string): RouterPlusFac
   };
 }
 
-/** All three vendor docs. Throws with a clear message when any file changed
- *  shape, so a refresh fails closed rather than half-applying new figures. */
+interface RawOpenKodoPlan {
+  code?: string;
+  price_cents?: number;
+  annual_price_cents?: number;
+  included_credits_micros?: number;
+  max_api_keys?: number;
+  max_concurrency?: number;
+  requests_per_minute?: number;
+  credits_per_5h_micros?: number;
+  credits_per_week_micros?: number;
+  is_active?: boolean;
+}
+
+interface RawOpenKodoModel {
+  code?: string;
+  input_price_micros_per_mtok?: number;
+  cached_input_price_micros_per_mtok?: number;
+  cache_write_price_micros_per_mtok?: number;
+  output_price_micros_per_mtok?: number;
+  offpeak_input_price_micros_per_mtok?: number;
+  offpeak_cached_input_price_micros_per_mtok?: number;
+  offpeak_output_price_micros_per_mtok?: number;
+  context_window?: number;
+  max_output?: number;
+  zero_data_retention?: boolean;
+}
+
+interface RawOpenKodoPlans {
+  plans?: RawOpenKodoPlan[];
+  models?: RawOpenKodoModel[];
+}
+
+interface RawOpenKodoStatus {
+  groups?: {
+    key?: string;
+    rows?: { key?: string; ttft_sec?: number; tok_per_sec?: number }[];
+  }[];
+  components?: { key?: string; history?: { uptime?: number }[] }[];
+  incidents?: unknown[];
+}
+
+const parseJsonPayload = (raw: string): unknown => {
+  const start = raw.indexOf("{");
+  const end = raw.lastIndexOf("}");
+  const body = start >= 0 && end > start ? raw.slice(start, end + 1) : raw;
+  return JSON.parse(body);
+};
+
+const micro = (value: number | undefined, label: string): number => {
+  const n = need(value != null ? value : null, label);
+  if (n <= 0) throw new Error("OpenKodo figures out of range: " + label);
+  return n / 1_000_000;
+};
+
+/** Reads the public OpenKodo plans JSON for Lite, plus the DeepSeek V4.1 Flash
+ *  1214 entry in the public model catalog. */
+export function parseOpenKodoPlans(raw: string): OpenKodoPlansFacts {
+  const data = parseJsonPayload(raw) as RawOpenKodoPlans;
+  const lite = data.plans?.find((plan) => plan.code === "lite");
+  if (!lite) throw new Error("OpenKodo plans changed shape: missing Lite plan");
+  const model = data.models?.find((m) => m.code === "deepseek-v4.1-flash-1214");
+  if (!model) throw new Error("OpenKodo plans changed shape: missing DeepSeek 1214");
+
+  const price = need(lite.price_cents != null ? lite.price_cents / 100 : null, "OpenKodo price");
+  const annualPrice = need(
+    lite.annual_price_cents != null ? lite.annual_price_cents / 100 : null,
+    "OpenKodo annual price",
+  );
+  const included = micro(lite.included_credits_micros, "OpenKodo allowance");
+  const fiveHour = micro(lite.credits_per_5h_micros, "OpenKodo 5-hour cap");
+  const sevenDay = micro(lite.credits_per_week_micros, "OpenKodo 7-day cap");
+  const fiveHourPct = Math.round((fiveHour / included) * 100) / 100;
+  const sevenDayPct = Math.round((sevenDay / included) * 100) / 100;
+  const concurrency = need(lite.max_concurrency ?? null, "OpenKodo concurrency");
+  const rpm = need(lite.requests_per_minute ?? null, "OpenKodo rpm");
+  const apiKeys = need(lite.max_api_keys ?? null, "OpenKodo API keys");
+  const contextTokens = need(model.context_window ?? null, "OpenKodo context");
+  const maxOutputTokens = need(model.max_output ?? null, "OpenKodo max output");
+
+  const rate = (value: number | undefined, label: string): number =>
+    need(value != null ? value / 1_000_000 : null, "OpenKodo " + label);
+  const rates: VendorRates = {
+    input: rate(model.input_price_micros_per_mtok, "input rate"),
+    cached: rate(model.cached_input_price_micros_per_mtok, "cached rate"),
+    output: rate(model.output_price_micros_per_mtok, "output rate"),
+  };
+  const ratesOffPeak: VendorRates = {
+    input: rate(model.offpeak_input_price_micros_per_mtok, "off-peak input rate"),
+    cached: rate(model.offpeak_cached_input_price_micros_per_mtok, "off-peak cached rate"),
+    output: rate(model.offpeak_output_price_micros_per_mtok, "off-peak output rate"),
+  };
+  if (Math.abs(rates.cached - ratesOffPeak.cached * 2) > 0.0001) {
+    throw new Error("OpenKodo cached rates disagree with peak and off-peak");
+  }
+  if (Math.abs(rates.input - ratesOffPeak.input * 2) > 0.0001) {
+    throw new Error("OpenKodo input rates disagree with peak and off-peak");
+  }
+  if (Math.abs(rates.output - ratesOffPeak.output * 2) > 0.0001) {
+    throw new Error("OpenKodo output rates disagree with peak and off-peak");
+  }
+  if ((model.cache_write_price_micros_per_mtok ?? 0) !== 0) {
+    throw new Error("OpenKodo now charges a cache write fee");
+  }
+
+  return {
+    price,
+    annualPrice,
+    peakValue: included,
+    offPeakValue: included,
+    fiveHourPct,
+    sevenDayPct,
+    fiveHourPeakValue: fiveHour,
+    sevenDayPeakValue: sevenDay,
+    concurrency,
+    rpm,
+    apiKeys,
+    contextTokens,
+    maxOutputTokens,
+    rates,
+    ratesOffPeak,
+    zeroDataRetention: model.zero_data_retention === true,
+  };
+}
+
+/** Reads the public status JSON: Lite/Go/Pro tier median speed, 30-day
+ *  models uptime and the 90-day incident count. */
+export function parseOpenKodoStatus(raw: string): OpenKodoStatusFacts {
+  const data = parseJsonPayload(raw) as RawOpenKodoStatus;
+  const tier = data.groups
+    ?.find((group) => group.key === "inference")
+    ?.rows?.find((row) => row.key === "tier_go_pro");
+  if (!tier) throw new Error("OpenKodo status changed shape: missing plan tier");
+  const ttftSeconds = need(tier.ttft_sec ?? null, "OpenKodo TTFT");
+  const throughputTps = need(tier.tok_per_sec ?? null, "OpenKodo throughput");
+  const history = data.components?.find((component) => component.key === "models")?.history ?? [];
+  const uptimes = history
+    .map((entry) => entry.uptime)
+    .filter((value): value is number => typeof value === "number");
+  if (!uptimes.length) throw new Error("OpenKodo status changed shape: missing uptime");
+  const average = uptimes.reduce((sum, value) => sum + value, 0) / uptimes.length;
+  return {
+    ttftSeconds,
+    throughputTps,
+    uptime30dPct: Math.round(average * 100) / 100,
+    incidents90d: Array.isArray(data.incidents) ? data.incidents.length : 0,
+  };
+}
+
+/** OpenKodo plan terms plus live status. */
+export function parseOpenKodoDocs(plansRaw: string, statusRaw: string): OpenKodoFacts {
+  return {
+    ...parseOpenKodoPlans(plansRaw),
+    status: parseOpenKodoStatus(statusRaw),
+  };
+}
+
+/** Vercel and RouterPlus vendor docs. Throws with a clear message when any
+ *  file changed shape, so a refresh fails closed rather than half-applying. */
 export function parseVendorDocs(
   vercelMd: string,
   routerplusPassMd: string,

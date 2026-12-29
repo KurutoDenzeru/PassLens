@@ -10,7 +10,9 @@ const prices = [...new Set(frontier.map((p) => p.price))].sort((a, b) => a - b);
 const yMax = 35;
 const yTicks = [0, 10, 20, 30];
 const nameOf = (p: (typeof frontier)[number]): string =>
-  p.vendor + (p.label.endsWith(" Plus") ? " Plus" : p.label.endsWith(" Max") ? " Max" : "");
+  p.vendor === "OpenKodo"
+    ? "OpenKodo Lite"
+    : p.vendor + (p.label.endsWith(" Plus") ? " Plus" : p.label.endsWith(" Max") ? " Max" : "");
 const xPct = (price: number) => ((prices.indexOf(price) + 0.5) / prices.length) * 100;
 const yPct = (multiple: number) => (multiple / yMax) * 100;
 
@@ -22,6 +24,7 @@ const points = frontier.map((p) => ({
   y: yPct(p.multiple),
 }));
 const onFrontier = points.filter((p) => p.onFrontier).sort((a, b) => a.price - b.price);
+const rankedFrontier = [...onFrontier].sort((a, b) => b.multiple - a.multiple);
 const linePath = onFrontier.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${(100 - p.y).toFixed(1)}`).join(" ");
 const aria =
   "Pareto frontier of monthly price against peak-rate value per dollar. " +
@@ -36,7 +39,7 @@ const aria =
       <p>A pass sits on the frontier when no other option is cheaper and gives more per dollar at the same time. Higher and further left is better.</p>
     </div>
     <ul class="pareto__frontier" aria-label="Passes on the frontier">
-      {onFrontier.map((p) => (
+      {rankedFrontier.map((p) => (
         <li>{p.name} ${p.price} · {p.multipleLabel}</li>
       ))}
     </ul>
@@ -94,7 +97,8 @@ const aria =
   </div>
 
   <p class="pareto__note">
-    At $5, RouterPlus gives 25x against Vercel's 20x, and no five-hour cap against Vercel's 20% window cap.
-    RouterPlus has paused new sales, so Vercel is the $5 pass open to new buyers today.
+    OpenKodo Lite is the cheapest at $4.9 but gives only $40 of DeepSeek usage, about 8x per dollar.
+    RouterPlus gives 25x at $5 and no five-hour cap. New RouterPlus sales are paused, so Vercel and
+    OpenKodo Lite are the passes open to new buyers today.
   </p>
 </div>

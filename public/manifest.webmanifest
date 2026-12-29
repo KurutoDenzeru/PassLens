@@ -1,7 +1,7 @@
 {
-  "name": "PassLens: Vercel Token Pass vs RouterPlus Pass for DeepSeek",
+  "name": "PassLens: RouterPlus, Vercel vs OpenKodo Lite for DeepSeek",
   "short_name": "PassLens",
-  "description": "Dated comparison of the $5 Vercel Token Pass and RouterPlus Pass for DeepSeek V4.1 Flash 1214.",
+  "description": "Dated comparison of RouterPlus Pass, Vercel Token Pass, and OpenKodo Lite for DeepSeek V4.1 Flash 1214.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#faf9f5",

@@ -48,6 +48,18 @@
     "markUrl": "https://routerplus.com/"
   },
   {
+    "file": "openkodo.svg",
+    "icon": "brand-mark",
+    "name": "OpenKodo",
+    "kind": "colour",
+    "source": "https://openkodo.ai/brand/files/openkodo-mark-color.svg",
+    "author": "OpenKodo",
+    "licence": "trademark, nominative use",
+    "url": "https://openkodo.ai/brand",
+    "trademark": true,
+    "markUrl": "https://openkodo.ai/"
+  },
+  {
     "file": "vercel.svg",
     "icon": "logos:vercel-icon",
     "name": "Vercel",

@@ -14,7 +14,7 @@ import {
 import type { DeepseekData } from "./deepseek";
 
 const d = data as DeepseekData;
-const [vercel, routerplus] = d.passes;
+const [vercel, routerplus, openkodo] = d.passes;
 
 describe("peak and off-peak rates", () => {
   it("peak rates are exactly double the off-peak rates", () => {
@@ -38,8 +38,8 @@ describe("peak and off-peak rates", () => {
 });
 
 describe("passes", () => {
-  it("both passes cost $5", () => {
-    expect(d.passes.map((p) => p.price)).toEqual([5, 5]);
+  it("Vercel and RouterPlus cost $5 and OpenKodo Lite costs $4.9", () => {
+    expect(d.passes.map((p) => p.price)).toEqual([5, 5, 4.9]);
   });
 
   it("RouterPlus leads by $25 of peak value", () => {
@@ -47,21 +47,29 @@ describe("passes", () => {
     expect(routerplus.peakValue).toBeGreaterThan(vercel.peakValue);
   });
 
-  it("value multiples are 25x and 20x at peak rates", () => {
+  it("value multiples are 25x, 20x and 8.16x at peak rates", () => {
     expect(valueMultiple(routerplus)).toBe(25);
     expect(valueMultiple(vercel)).toBe(20);
+    expect(valueMultiple(openkodo)).toBeCloseTo(40 / 4.9, 6);
   });
 
-  it("each off-peak value is half its peak value", () => {
+  it("off-peak values match each pass billing basis", () => {
     expect(offPeakIsHalf(vercel)).toBe(true);
     expect(offPeakIsHalf(routerplus)).toBe(true);
+    expect(offPeakIsHalf(openkodo)).toBe(true);
+    expect(openkodo.peakValue).toBe(40);
+    expect(openkodo.offPeakValue).toBe(40);
   });
 
-  it("Vercel caps a 5-hour window at $20 peak value; RouterPlus has no cap", () => {
+  it("5-hour and 7-day caps match each pass", () => {
     expect(fiveHourValue(vercel)).toBe(20);
     expect(fiveHourValue(routerplus)).toBeNull();
+    expect(fiveHourValue(openkodo)).toBe(4);
+    expect(openkodo.sevenDayPeakValue).toBe(10);
     expect(vercel.fiveHourPct).toBe(0.2);
     expect(routerplus.fiveHourPct).toBeNull();
+    expect(openkodo.fiveHourPct).toBe(0.1);
+    expect(openkodo.sevenDayPct).toBe(0.25);
   });
 
   it("the larger tiers are ordered by peak value per dollar", () => {
@@ -71,13 +79,15 @@ describe("passes", () => {
 });
 
 describe("Pareto frontier", () => {
-  it("marks RouterPlus $5 and the RouterPlus tiers as non-dominated", () => {
+  it("marks RouterPlus, OpenKodo Lite and the RouterPlus tiers as non-dominated", () => {
     const frontier = passFrontier(d);
     const byId = Object.fromEntries(frontier.map((p) => [p.id, p]));
     expect(byId.routerplus.multiple).toBe(25);
     expect(byId.vercel.multiple).toBe(20);
+    expect(byId.openkodo.multiple).toBeCloseTo(40 / 4.9, 6);
     expect(byId.routerplus.onFrontier).toBe(true);
     expect(byId.vercel.onFrontier).toBe(false);
+    expect(byId.openkodo.onFrontier).toBe(true);
     expect(byId["tier-0"].onFrontier).toBe(false);
     expect(byId["tier-1"].onFrontier).toBe(true);
     expect(byId["tier-2"].onFrontier).toBe(true);

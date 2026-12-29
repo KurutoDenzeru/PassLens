@@ -8,17 +8,23 @@ import data from "../../data/deepseek.json";
 import type { Pass } from "@/lib/deepseek";
 import { usdLabel } from "@/lib/vendor";
 
-const vercel = data.passes.find((pass) => pass.id === "vercel")!;
-const routerplus = data.passes.find((pass) => pass.id === "routerplus")!;
-const maxPeak = Math.max(vercel.peakValue, routerplus.peakValue);
+const passes = ["routerplus", "vercel", "openkodo"].map(
+  (id) => data.passes.find((pass) => pass.id === id)!,
+);
+const maxPeak = Math.max(...passes.map((pass) => pass.peakValue));
 
-const capLabel = (pass: Pass): string =>
-  pass.fiveHourPct == null
+const priceLabel = (value: number): string => "$" + (Number.isInteger(value) ? value : String(value));
+
+const capLabel = (pass: Pass): string => {
+  if (pass.id === "openkodo") {
+    return `${Math.round((pass.fiveHourPct ?? 0) * 100)}% / ${Math.round((pass.sevenDayPct ?? 0) * 100)}% caps`;
+  }
+  return pass.fiveHourPct == null
     ? "no five-hour cap"
     : `${Math.round(pass.fiveHourPct * 100)}% five-hour cap`;
+};
 
-const availability = (pass: Pass): string =>
-  pass.id === "routerplus" && pass.availability.startsWith("Paused") ? "Paused" : "Open";
+const availability = (pass: Pass): string => (pass.availability.startsWith("Paused") ? "Paused" : "Open");
 
 const width = (pass: Pass): number => Math.round((pass.peakValue / maxPeak) * 100);
 ---
@@ -27,11 +33,11 @@ const width = (pass: Pass): number => Math.round((pass.peakValue / maxPeak) * 10
   <div class="wrap">
     <div class="hero-text grid hero__grid">
       <div class="hero__text span-6">
-        <p class="hero__kicker">DeepSeek V4.1 Flash 1214 · $5 a month</p>
-        <h1 id="hero-h">Vercel Token Pass vs RouterPlus Pass for DeepSeek</h1>
+        <p class="hero__kicker">DeepSeek V4.1 Flash 1214 · Three passes from $4.9</p>
+        <h1 id="hero-h">RouterPlus, Vercel, and OpenKodo Lite for DeepSeek</h1>
         <p class="hero__lead">
-          Vercel Token Pass gives up to $100 of usage. RouterPlus gives $125. Both cover the
-          same DeepSeek model for $5 a month.
+          RouterPlus gives $125 of DeepSeek usage. Vercel gives $100. OpenKodo Lite gives $40 plus
+          GLM, Kimi, and Hunyuan. All start near $5 a month.
         </p>
         <div class="btn-row">
           <Button variant="default" href="#passes">Compare the passes</Button>
@@ -57,41 +63,25 @@ const width = (pass: Pass): number => Math.round((pass.peakValue / maxPeak) * 10
           </p>
 
           <div class="hero-compare__passes">
-            <article class="hero-compare__pass">
-              <div class="hero-compare__name">
-                <img src="/assets/icons/vercel.svg" alt="" width={20} height={20} />
-                {vercel.label}
-              </div>
-              <div class="hero-compare__value">
-                <span data-bind="vercel-peak">{usdLabel(vercel.peakValue)}</span>
-                <span>for {usdLabel(vercel.price)}</span>
-              </div>
-              <Progress value={width(vercel)} bindWidth="vercel" aria-hidden="true" />
-              <p class="hero-compare__note">
-                <Badge>
-                  <span data-bind="vercel-avail">{availability(vercel)}</span>
-                </Badge>
-                <span>{capLabel(vercel)}</span>
-              </p>
-            </article>
-
-            <article class="hero-compare__pass hero-compare__pass--routerplus">
-              <div class="hero-compare__name">
-                <img src="/assets/icons/routerplus.png" alt="" width={20} height={20} />
-                {routerplus.label}
-              </div>
-              <div class="hero-compare__value">
-                <span data-bind="routerplus-peak">{usdLabel(routerplus.peakValue)}</span>
-                <span>for {usdLabel(routerplus.price)}</span>
-              </div>
-              <Progress value={width(routerplus)} bindWidth="routerplus" aria-hidden="true" />
-              <p class="hero-compare__note">
-                <Badge variant="muted">
-                  <span data-bind="routerplus-avail">{availability(routerplus)}</span>
-                </Badge>
-                <span>{capLabel(routerplus)}</span>
-              </p>
-            </article>
+            {passes.map((pass) => (
+              <article class={`hero-compare__pass hero-compare__pass--${pass.id}`}>
+                <div class="hero-compare__name">
+                  <img src={`/assets/icons/${pass.id}.${pass.id === "routerplus" ? "png" : "svg"}`} alt="" width={20} height={20} />
+                  {pass.label}
+                </div>
+                <div class="hero-compare__value">
+                  <span data-bind={`${pass.id}-peak`}>{usdLabel(pass.peakValue)}</span>
+                  <span>for {priceLabel(pass.price)}</span>
+                </div>
+                <Progress value={width(pass)} bindWidth={pass.id} aria-hidden="true" />
+                <p class="hero-compare__note">
+                  <Badge variant={pass.id === "routerplus" ? "muted" : "accent"}>
+                    <span data-bind={`${pass.id}-avail`}>{availability(pass)}</span>
+                  </Badge>
+                  <span>{capLabel(pass)}</span>
+                </p>
+              </article>
+            ))}
           </div>
         </CardContent>
       </Card>

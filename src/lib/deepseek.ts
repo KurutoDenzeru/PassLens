@@ -14,6 +14,7 @@ export interface Pass {
   short: string;
   vendor: string;
   price: number;
+  annualPrice?: number;
   src: string;
   /** DeepSeek value of the monthly allowance, at DeepSeek peak rates. */
   peakValue: number;
@@ -22,12 +23,16 @@ export interface Pass {
   /** Share of the monthly allowance a 5-hour window allows, or null. */
   fiveHourPct: number | null;
   fiveHourPeakValue: number | null;
+  /** Share of the monthly allowance a 7-day window allows, or null. */
+  sevenDayPct?: number | null;
+  sevenDayPeakValue?: number | null;
   availability: string;
   scope: string;
   windowNote: string;
   concurrency: number | null;
   rpm: number | null;
   tpm: number | null;
+  apiKeys?: number | null;
   precision: string | null;
   overage: string;
 }
@@ -77,12 +82,13 @@ export const gap = (a: Pass, b: Pass): number => Math.abs(a.peakValue - b.peakVa
 /** Peak value usable in a 5-hour window: null means no cap publishes one. */
 export const fiveHourValue = (p: Pass): number | null => p.fiveHourPeakValue;
 
-/** Vercel bills DeepSeek at off-peak rates 24/7, so its monthly allowance is
- *  half its peak-rate equivalent. RouterPlus counts at peak all day, so its
- *  off-peak equivalent is half its peak figure too. Both halves are stated
- *  by the vendors; this only checks they agree. */
+/** Vercel bills off-peak 24/7 and RouterPlus bills peak all day, so each
+ *  states a half-rate equivalent. OpenKodo meters list price dynamically, so
+ *  its $40 allowance is $40 at either rate. */
 export const offPeakIsHalf = (p: Pass): boolean =>
-  Math.abs(p.offPeakValue * 2 - p.peakValue) < 0.01;
+  p.id === "openkodo"
+    ? Math.abs(p.offPeakValue - p.peakValue) < 0.01
+    : Math.abs(p.offPeakValue * 2 - p.peakValue) < 0.01;
 
 /** The example month, costed at both rate sets, rounded to cents. */
 export const exampleCosts = (d: DeepseekData): { peak: number; offPeak: number } => ({
@@ -128,7 +134,7 @@ export const paretoFrontier = (items: FrontierInput[]): FrontierPoint[] =>
     return { ...item, multiple, onFrontier: !dominated };
   });
 
-/** The $5 passes and the larger tiers on one frontier. */
+/** The three passes and the larger tiers on one frontier. */
 export const passFrontier = (d: DeepseekData): FrontierPoint[] =>
   paretoFrontier([
     ...d.passes.map((p) => ({

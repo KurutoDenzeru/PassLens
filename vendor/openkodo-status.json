@@ -1,0 +1,54 @@
+{
+  "groups": [
+    {
+      "key": "inference",
+      "rows": [
+        {
+          "key": "tier_go_pro",
+          "name": "Lite, Go & Pro",
+          "ttft_sec": 10.5,
+          "tok_per_sec": 270
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "key": "models",
+      "history": [
+        {
+          "uptime": 99.95
+        },
+        {
+          "uptime": 99.99
+        }
+      ]
+    }
+  ],
+  "incidents": [
+    {
+      "id": "1"
+    },
+    {
+      "id": "2"
+    },
+    {
+      "id": "3"
+    },
+    {
+      "id": "4"
+    },
+    {
+      "id": "5"
+    },
+    {
+      "id": "6"
+    },
+    {
+      "id": "7"
+    },
+    {
+      "id": "8"
+    }
+  ]
+}

@@ -7,6 +7,9 @@ import data from "../data/deepseek.json";
 import type { DeepseekData } from "./deepseek";
 import {
   checkedLabel,
+  parseOpenKodoDocs,
+  parseOpenKodoPlans,
+  parseOpenKodoStatus,
   parseRouterPlusDocs,
   parseVendorDocs,
   parseVercelDocs,
@@ -18,6 +21,8 @@ const fixture = (name: string) => readFileSync(join(process.cwd(), "vendor", nam
 const vercelMd = fixture("vercel-token-pass.md");
 const passMd = fixture("routerplus-pass.md");
 const vsMd = fixture("routerplus-vs-vercel.md");
+const okPlans = fixture("openkodo-plans.json");
+const okStatus = fixture("openkodo-status.json");
 const baked = data as DeepseekData;
 
 describe("parseVercelDocs", () => {
@@ -102,6 +107,68 @@ describe("parseVendorDocs matches the baked data", () => {
     expect(parsed.routerplus.offPeakValue).toBe(routerplus.offPeakValue);
     expect(parsed.routerplus.concurrency).toBe(routerplus.concurrency);
     expect(parsed.routerplus.rpm).toBe(routerplus.rpm);
+  });
+
+  it("agrees with src/data/deepseek.json on OpenKodo Lite", () => {
+    const parsed = parseOpenKodoDocs(okPlans, okStatus);
+    const pass = baked.passes.find((p) => p.id === "openkodo")!;
+    const speed = (baked.speed as Record<string, Record<string, unknown>>).openkodo;
+    expect(parsed.price).toBe(pass.price);
+    expect(parsed.annualPrice).toBe(pass.annualPrice);
+    expect(parsed.peakValue).toBe(pass.peakValue);
+    expect(parsed.offPeakValue).toBe(pass.offPeakValue);
+    expect(parsed.fiveHourPct).toBe(pass.fiveHourPct);
+    expect(parsed.sevenDayPct).toBe(pass.sevenDayPct);
+    expect(parsed.concurrency).toBe(pass.concurrency);
+    expect(parsed.rpm).toBe(pass.rpm);
+    expect(parsed.status.ttftSeconds).toBe(speed.ttftSeconds);
+    expect(parsed.status.throughputTps).toBe(speed.throughputTps);
+    expect(parsed.status.uptime30dPct).toBe(speed.uptime30dPct);
+    expect(parsed.status.incidents90d).toBe(speed.incidents90d);
+  });
+});
+
+describe("parseOpenKodoDocs", () => {
+  it("reads Lite price, allowance, caps, rates and status", () => {
+    const o = parseOpenKodoDocs(okPlans, okStatus);
+    expect(o.price).toBe(4.9);
+    expect(o.annualPrice).toBe(49);
+    expect(o.peakValue).toBe(40);
+    expect(o.offPeakValue).toBe(40);
+    expect(o.fiveHourPct).toBe(0.1);
+    expect(o.sevenDayPct).toBe(0.25);
+    expect(o.fiveHourPeakValue).toBe(4);
+    expect(o.sevenDayPeakValue).toBe(10);
+    expect(o.concurrency).toBe(3);
+    expect(o.rpm).toBe(60);
+    expect(o.apiKeys).toBe(5);
+    expect(o.rates).toEqual({ input: 0.3, cached: 0.006, output: 1.2 });
+    expect(o.ratesOffPeak).toEqual({ input: 0.15, cached: 0.003, output: 0.6 });
+    expect(o.contextTokens).toBe(1000000);
+    expect(o.maxOutputTokens).toBe(393216);
+    expect(o.zeroDataRetention).toBe(true);
+    expect(o.status).toEqual({
+      ttftSeconds: 10.5,
+      throughputTps: 270,
+      uptime30dPct: 99.97,
+      incidents90d: 8,
+    });
+  });
+
+  it("accepts the Jina wrapper around the JSON API response", () => {
+    const wrapped = "Title: plans\n\nMarkdown Content:\n" + okPlans;
+    expect(parseOpenKodoPlans(wrapped).peakValue).toBe(40);
+    expect(
+      parseOpenKodoStatus("Title: status\n\nMarkdown Content:\n" + okStatus).incidents90d,
+    ).toBe(8);
+  });
+
+  it("rejects a plan update that removes the $40 cap", () => {
+    expect(() =>
+      parseOpenKodoPlans(
+        okPlans.replace('"included_credits_micros": 40000000', '"included_credits_micros": 0'),
+      ),
+    ).toThrow(/out of range/);
   });
 });
 

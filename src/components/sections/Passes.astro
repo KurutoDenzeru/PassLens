@@ -1,5 +1,13 @@
 ---
 import ParetoChart from "@/components/ParetoChart.astro";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import data from "../../data/deepseek.json";
 ---
 
@@ -9,126 +17,161 @@ import data from "../../data/deepseek.json";
       <div class="section-head">
         <h2 id="passes-h">Passes compared. <span class="muted">Different limits.</span></h2>
       </div>
-      <div class="cmp" role="table" aria-label="Vercel Token Pass and RouterPlus Pass compared">
-        <div class="cmp__row cmp__head" role="row">
-          <div class="cmp__feat" role="columnheader">Feature</div>
-          <div class="cmp__opt start-5" role="columnheader">
-            <div class="cmp__pass">
-              <span class="cmp__brand"><img src="/assets/icons/vercel.svg" alt="Vercel logo" width="22" height="22">Vercel Token Pass</span>
-              <span class="cmp__price">$5 <span>a month</span></span>
-            </div>
-          </div>
-          <div class="cmp__opt start-9" role="columnheader">
-            <div class="cmp__pass">
-              <span class="cmp__brand"><img src="/assets/icons/routerplus.png" alt="RouterPlus logo" width="22" height="22">RouterPlus Pass</span>
-              <span class="cmp__price">$5 <span>a month</span></span>
-            </div>
-          </div>
-        </div>
-        <div class="cmp__row" role="row">
-          <div class="cmp__feat" role="rowheader">Monthly usage</div>
-          <div class="cmp__opt start-5" role="cell"><span class="cmp__val"><span data-bind="vercel-peak">$100</span> at peak rates<small><span data-bind="vercel-offpeak">$50</span> at the off-peak rates Vercel bills</small></span></div>
-          <div class="cmp__opt start-9" role="cell"><span class="cmp__val"><span data-bind="routerplus-peak">$125</span> at peak rates<small><span data-bind="routerplus-offpeak">$62.50</span> at DeepSeek off-peak rates</small></span></div>
-        </div>
-        <div class="cmp__row" role="row">
-          <div class="cmp__feat" role="rowheader">Five-hour window</div>
-          <div class="cmp__opt start-5" role="cell"><span class="cmp__val">20% of the month<small><span data-bind="vercel-5h-usd">$20</span> at peak rates per window; starts on first request</small></span></div>
-          <div class="cmp__opt start-9" role="cell"><span class="cmp__val">No cap<small>First 24 hours: up to 20% of the month</small></span></div>
-        </div>
-        <div class="cmp__row" role="row">
-          <div class="cmp__feat" role="rowheader">Rate limits</div>
-          <div class="cmp__opt start-5" role="cell"><span class="cmp__val">Not published</span></div>
-          <div class="cmp__opt start-9" role="cell"><span class="cmp__val">5 at once · 60/min<small>6M tokens a minute</small></span></div>
-        </div>
-        <div class="cmp__row" role="row">
-          <div class="cmp__feat" role="rowheader">Models covered</div>
-          <div class="cmp__opt start-5" role="cell"><span class="cmp__val">9 featured models
-            <div class="lv-dots cmp__dots">
-              <span class="lv-dot"><img src="/assets/icons/deepseek.svg" alt="" width="15" height="15">DeepSeek</span>
-              <span class="lv-dot"><img src="/assets/icons/moonshot-ai-icon.svg" alt="" width="15" height="15">Kimi</span>
-              <span class="lv-dot"><img src="/assets/icons/z-ai.svg" alt="" width="15" height="15">GLM</span>
-              <span class="lv-dot"><img src="/assets/icons/aws.svg" alt="" width="15" height="15">Ergo</span>
-            </div>
-            <small>One shared allowance</small></span></div>
-          <div class="cmp__opt start-9" role="cell"><span class="cmp__val">DeepSeek V4.1 Flash 1214 only
-            <div class="lv-dots cmp__dots">
-              <span class="lv-dot"><img src="/assets/icons/deepseek.svg" alt="" width="15" height="15">DeepSeek 1214</span>
-            </div>
-            <small>Pass covers this one model</small></span></div>
-        </div>
-        <div class="cmp__row" role="row">
-          <div class="cmp__feat" role="rowheader">New subscriptions</div>
-          <div class="cmp__opt start-5" role="cell"><span class="cmp__val" data-bind="vercel-avail">Open</span></div>
-          <div class="cmp__opt start-9" role="cell"><span class="cmp__val"><span data-bind="routerplus-avail">Paused</span><small>Existing passes keep working and renew</small></span></div>
-        </div>
-        <div class="cmp__row" role="row">
-          <div class="cmp__feat" role="rowheader">Quantization &amp; hosting</div>
-          <div class="cmp__opt start-5" role="cell"><span class="cmp__val">Served by Wafer<small>Non-Vercel provider. Vercel publishes no weight format; <a href={data.sources.openrouterWafer} target="_blank" rel="noreferrer">OpenRouter lists mxfp4</a>.</small></span></div>
-          <div class="cmp__opt start-9" role="cell"><span class="cmp__val">FP8 weights, FP4 routed experts<small>Native precision from DeepSeek official weights, on RouterPlus zero-retention endpoints.</small></span></div>
-        </div>
-        <div class="cmp__row" role="row">
-          <div class="cmp__feat" role="rowheader">Data retention &amp; training</div>
-          <div class="cmp__opt start-5" role="cell"><span class="cmp__val">Zero data retention included<small>Prompts are not used for training. <a href={data.sources.vercelZdr} target="_blank" rel="noreferrer">Fallback providers</a> are not guaranteed ZDR unless team-wide ZDR is on. The ZDR fee is waived while pass credit remains.</small></span></div>
-          <div class="cmp__opt start-9" role="cell"><span class="cmp__val">ZDR routes only, no prompt logs<small>Pass requests run only on zero-retention endpoints (3 of 4 listed; Bitdeer is excluded). <a href={data.sources.routerplusSecurity} target="_blank" rel="noreferrer">RouterPlus</a> turned request logging off on December 26, 2026.</small></span></div>
-        </div>
-        <div class="cmp__row" role="row">
-          <div class="cmp__feat" role="rowheader">Regions &amp; residency</div>
-          <div class="cmp__opt start-5" role="cell"><span class="cmp__val">US only<small>Wafer inference zone is <code>geo-us</code>, with US provider residency. No per-region latency published.</small></span></div>
-          <div class="cmp__opt start-9" role="cell"><span class="cmp__val">Provider region: default<small>RouterPlus production regions include US and India. Model page lists provider region as default. No per-region latency published.</small></span></div>
-        </div>
-        <div class="cmp__row" role="row">
-          <div class="cmp__feat" role="rowheader">Prompt caching</div>
-          <div class="cmp__opt start-5" role="cell"><span class="cmp__val">Implicit, 98% off cached input<small>DeepSeek caches repeated prefixes automatically. Cached input is $0.003 vs $0.15 per 1M. <code>x-session-affinity</code> keeps cache locality. See <a href={data.sources.vercelCaching} target="_blank" rel="noreferrer">caching rules</a>.</small></span></div>
-          <div class="cmp__opt start-9" role="cell"><span class="cmp__val">Provider-side, 98% off cached input<small>Cached input is $0.006 vs $0.30 per 1M. Same route first, session IDs passed through, and waits up to 5 s before moving. See <a href={data.sources.routerplusCaching} target="_blank" rel="noreferrer">prompt caching</a>.</small></span></div>
-        </div>
-        <div class="cmp__row" role="row">
-          <div class="cmp__feat" role="rowheader">Cache hit rate</div>
-          <div class="cmp__opt start-5" role="cell"><span class="cmp__val">{data.speed.vercel.cacheHitRatePct}% on Wafer<small>Measured by Vercel AI Gateway for the 1214 model</small></span></div>
-          <div class="cmp__opt start-9" role="cell"><span class="cmp__val">Not published<small>{data.speed.routerplus.cacheNote}; cache reads reported as cached tokens</small></span></div>
-        </div>
-        <div class="cmp__row" role="row">
-          <div class="cmp__feat" role="rowheader">Unlock &amp; renewal</div>
-          <div class="cmp__opt start-5" role="cell"><span class="cmp__val">No initial unlock cap<small>Pro prorates the first charge and allowance for days left. Hobby pays the full month. Resets each billing period with no rollover; cancel runs to period end with no refund. See <a href={data.sources.vercelBilling} target="_blank" rel="noreferrer">billing</a>.</small></span></div>
-          <div class="cmp__opt start-9" role="cell"><span class="cmp__val">20% max in first 24 hours<small>Upgrade starts at once and adds leftover usage. Smaller plan starts at renewal. No rollover at renewal. Cancel runs to paid month end. See <a href={data.sources.routerplusTerms} target="_blank" rel="noreferrer">pass terms</a>.</small></span></div>
-        </div>
-        <div class="cmp__row" role="row">
-          <div class="cmp__feat" role="rowheader">Routing &amp; fallback</div>
-          <div class="cmp__opt start-5" role="cell"><span class="cmp__val">Token Pass first, then fallback<small>Standard keys fail over to AI Gateway credits. Scoped keys never fail over. Pin 1214 or use the alias that follows the latest snapshot. See <a href={data.sources.vercelRouting} target="_blank" rel="noreferrer">routing</a>.</small></span></div>
-          <div class="cmp__opt start-9" role="cell"><span class="cmp__val">No silent model substitution<small>Exact pass model ID. Fails over across zero-retention providers. Routing-policy keys use credit, not the pass. See <a href={data.sources.routerplusRouting} target="_blank" rel="noreferrer">routing</a>.</small></span></div>
-        </div>
-        <div class="cmp__row" role="row">
-          <div class="cmp__feat" role="rowheader">API features</div>
-          <div class="cmp__opt start-5" role="cell"><span class="cmp__val">OpenAI, Anthropic, Responses<small>Tools, parallel tool calls, vision, structured output, reasoning. No batch on Wafer. Fast variants are not covered by the pass.</small></span></div>
-          <div class="cmp__opt start-9" role="cell"><span class="cmp__val">OpenAI, Anthropic; Responses preview<small>Tools, vision, structured output, reasoning. Chat requests up to 32 MB on the pass. Batch, paid server tools, and routing-policy keys use credit. See <a href={data.sources.routerplusCompat} target="_blank" rel="noreferrer">compatibility</a>.</small></span></div>
-        </div>
-        <div class="cmp__row" role="row">
-          <div class="cmp__feat" role="rowheader">Reliability &amp; support</div>
-          <div class="cmp__opt start-5" role="cell"><span class="cmp__val">99.99% uptime, last 24h<small>Live uptime and status per model, measured from gateway traffic. Support through the dashboard. No fleet-wide SLA is published. See <a href={data.sources.vercelUptime} target="_blank" rel="noreferrer">uptime</a> and <a href={data.sources.vercelEndpointsApi} target="_blank" rel="noreferrer">endpoints API</a>.</small></span></div>
-          <div class="cmp__opt start-9" role="cell"><span class="cmp__val">99.63–99.94% provider uptime<small>24h figures on the model page for zero-retention providers. Support is by <a href={data.sources.routerplusSupport} target="_blank" rel="noreferrer">contact form</a>. SLAs are by contract. No RouterPlus status page found.</small></span></div>
-        </div>
-        <div class="cmp__row" role="row">
-          <div class="cmp__feat" role="rowheader">First token / latency</div>
-          <div class="cmp__opt start-5" role="cell"><span class="cmp__val">{data.speed.vercel.latencySeconds} s<small>Latency on Wafer, the Token Pass provider</small></span></div>
-          <div class="cmp__opt start-9" role="cell"><span class="cmp__val">{data.speed.routerplus.ttftClaim}<small>CEO claim; provider TTFB p50 {data.speed.routerplus.providerTtfbP50}</small></span></div>
-        </div>
-        <div class="cmp__row" role="row">
-          <div class="cmp__feat" role="rowheader">Output speed</div>
-          <div class="cmp__opt start-5" role="cell"><span class="cmp__val">{data.speed.vercel.throughputTps} tok/s<small>Wafer route, Vercel AI Gateway</small></span></div>
-          <div class="cmp__opt start-9" role="cell"><span class="cmp__val">About {data.speed.routerplus.measuredTps} tok/s measured<small>{data.speed.routerplus.typicalTps} tok/s typical claim; Pass Max test</small></span></div>
-        </div>
-        <div class="cmp__row" role="row">
-          <div class="cmp__feat" role="rowheader">Context / max output</div>
-          <div class="cmp__opt start-5" role="cell"><span class="cmp__val">1M / 1M<small>Vercel model page</small></span></div>
-          <div class="cmp__opt start-9" role="cell"><span class="cmp__val">1.04M / 944K<small>RouterPlus model page</small></span></div>
-        </div>
-        <div class="cmp__row" role="row">
-          <div class="cmp__feat" role="rowheader">After the allowance</div>
-          <div class="cmp__opt start-5" role="cell"><span class="cmp__val">AI Gateway credits<small>Standard keys fall back; scoped keys stop with 429 or 403</small></span></div>
-          <div class="cmp__opt start-9" role="cell"><span class="cmp__val">Prepaid credit<small>$0.04 in · $0.0008 cached · $0.16 out per 1M; then stops until renewal</small></span></div>
-        </div>
-      </div>
+      <Table containerClassName="cmp" className="cmp__table" aria-label="RouterPlus Pass, Vercel Token Pass, and OpenKodo Lite compared">
+        <TableHeader className="cmp__header cmp__head">
+          <TableRow className="cmp__row">
+            <TableHead scope="col" className="cmp__feat">Feature</TableHead>
+            <TableHead scope="col" className="cmp__opt">
+              <div class="cmp__pass">
+                <span class="cmp__brand"><img src="/assets/icons/routerplus.png" alt="RouterPlus logo" width="22" height="22">RouterPlus Pass</span>
+                <span class="cmp__price">$5 <span>a month</span></span>
+              </div>
+            </TableHead>
+            <TableHead scope="col" className="cmp__opt">
+              <div class="cmp__pass">
+                <span class="cmp__brand"><img src="/assets/icons/vercel.svg" alt="Vercel logo" width="22" height="22">Vercel Token Pass</span>
+                <span class="cmp__price">$5 <span>a month</span></span>
+              </div>
+            </TableHead>
+            <TableHead scope="col" className="cmp__opt">
+              <div class="cmp__pass">
+                <span class="cmp__brand"><img src="/assets/icons/openkodo.svg" alt="OpenKodo logo" width="22" height="22">OpenKodo Lite</span>
+                <span class="cmp__price"><span class="cmp__amount" data-bind="openkodo-price">$4.9</span> <span>a month</span></span>
+              </div>
+            </TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody className="cmp__body">
+          <TableRow className="cmp__row">
+            <TableHead scope="row" className="cmp__feat">Monthly usage</TableHead>
+            <TableCell className="cmp__opt"><span class="cmp__val"><span data-bind="routerplus-peak">$125</span> at peak rates<small><span data-bind="routerplus-offpeak">$62.50</span> at DeepSeek off-peak rates</small></span></TableCell>
+            <TableCell className="cmp__opt"><span class="cmp__val"><span data-bind="vercel-peak">$100</span> at peak rates<small><span data-bind="vercel-offpeak">$50</span> at the off-peak rates Vercel bills</small></span></TableCell>
+            <TableCell className="cmp__opt"><span class="cmp__val"><span data-bind="openkodo-peak">$40</span> at list price<small>Metered at DeepSeek list: $40 at peak, twice the tokens off-peak</small></span></TableCell>
+          </TableRow>
+          <TableRow className="cmp__row">
+            <TableHead scope="row" className="cmp__feat">Window caps</TableHead>
+            <TableCell className="cmp__opt"><span class="cmp__val">No 5h or 7d cap<small>First 24 hours: up to 20% of the month</small></span></TableCell>
+            <TableCell className="cmp__opt"><span class="cmp__val">20% per 5 hours<small><span data-bind="vercel-5h-usd">$20</span> at peak rates; no 7-day cap</small></span></TableCell>
+            <TableCell className="cmp__opt"><span class="cmp__val">10% per 5h / 25% per 7d<small><span data-bind="openkodo-5h">$4</span> per 5h and <span data-bind="openkodo-7d">$10</span> per 7d, fixed blocks from billing start</small></span></TableCell>
+          </TableRow>
+          <TableRow className="cmp__row">
+            <TableHead scope="row" className="cmp__feat">Rate limits</TableHead>
+            <TableCell className="cmp__opt"><span class="cmp__val">5 at once · 60/min<small>6M tokens a minute</small></span></TableCell>
+            <TableCell className="cmp__opt"><span class="cmp__val">Not published</span></TableCell>
+            <TableCell className="cmp__opt"><span class="cmp__val">3 at once · 60/min<small>5 API keys; 5 concurrency on annual</small></span></TableCell>
+          </TableRow>
+          <TableRow className="cmp__row">
+            <TableHead scope="row" className="cmp__feat">Models covered</TableHead>
+            <TableCell className="cmp__opt"><span class="cmp__val">DeepSeek only
+              <div class="lv-dots cmp__dots">
+                <span class="lv-dot"><img src="/assets/icons/deepseek.svg" alt="" width="15" height="15">DeepSeek</span>
+              </div>
+              <small>Pass covers this one model</small></span></TableCell>
+            <TableCell className="cmp__opt"><span class="cmp__val">9 featured models
+              <div class="lv-dots cmp__dots">
+                <span class="lv-dot"><img src="/assets/icons/deepseek.svg" alt="" width="15" height="15">DeepSeek</span>
+                <span class="lv-dot"><img src="/assets/icons/moonshot-ai-icon.svg" alt="" width="15" height="15">Kimi</span>
+                <span class="lv-dot"><img src="/assets/icons/z-ai.svg" alt="" width="15" height="15">GLM</span>
+                <span class="lv-dot"><img src="/assets/icons/aws.svg" alt="" width="15" height="15">Ergo</span>
+              </div>
+              <small>One shared allowance</small></span></TableCell>
+            <TableCell className="cmp__opt"><span class="cmp__val">10 models · 4 families
+              <div class="lv-dots cmp__dots">
+                <span class="lv-dot"><img src="/assets/icons/deepseek.svg" alt="" width="15" height="15">DeepSeek</span>
+                <span class="lv-dot"><img src="/assets/icons/z-ai.svg" alt="" width="15" height="15">GLM</span>
+                <span class="lv-dot"><img src="/assets/icons/moonshot-ai-icon.svg" alt="" width="15" height="15">Kimi</span>
+                <span class="lv-dot">Hunyuan</span>
+              </div>
+              <small>$40 DeepSeek cap; mixing models splits the plan</small></span></TableCell>
+          </TableRow>
+          <TableRow className="cmp__row">
+            <TableHead scope="row" className="cmp__feat">New subscriptions</TableHead>
+            <TableCell className="cmp__opt"><span class="cmp__val"><span data-bind="routerplus-avail">Paused</span><small>Existing passes keep working and renew</small></span></TableCell>
+            <TableCell className="cmp__opt"><span class="cmp__val" data-bind="vercel-avail">Open</span></TableCell>
+            <TableCell className="cmp__opt"><span class="cmp__val" data-bind="openkodo-avail">Open</span></TableCell>
+          </TableRow>
+          <TableRow className="cmp__row">
+            <TableHead scope="row" className="cmp__feat">Quantization &amp; hosting</TableHead>
+            <TableCell className="cmp__opt"><span class="cmp__val">FP8 weights, FP4 routed experts<small>Native precision from DeepSeek official weights, on RouterPlus zero-retention endpoints.</small></span></TableCell>
+            <TableCell className="cmp__opt"><span class="cmp__val">Served by Wafer<small>Non-Vercel provider. Vercel publishes no weight format; <a href={data.sources.openrouterWafer} target="_blank" rel="noreferrer">OpenRouter lists mxfp4</a>.</small></span></TableCell>
+            <TableCell className="cmp__opt"><span class="cmp__val">DeepSeek upstream<small>OpenKodo forwards to the DeepSeek provider; no weight format published.</small></span></TableCell>
+          </TableRow>
+          <TableRow className="cmp__row">
+            <TableHead scope="row" className="cmp__feat">Data retention &amp; training</TableHead>
+            <TableCell className="cmp__opt"><span class="cmp__val">ZDR routes only, no prompt logs<small>Pass requests run only on zero-retention endpoints (3 of 4 listed; Bitdeer is excluded). <a href={data.sources.routerplusSecurity} target="_blank" rel="noreferrer">RouterPlus</a> turned request logging off on December 26, 2026.</small></span></TableCell>
+            <TableCell className="cmp__opt"><span class="cmp__val">Zero data retention included<small>Prompts are not used for training. <a href={data.sources.vercelZdr} target="_blank" rel="noreferrer">Fallback providers</a> are not guaranteed ZDR unless team-wide ZDR is on. The ZDR fee is waived while pass credit remains.</small></span></TableCell>
+            <TableCell className="cmp__opt"><span class="cmp__val">Strict ZDR, 0-day<small><a href={data.sources.openkodoPrivacy} target="_blank" rel="noreferrer">OpenKodo</a> and DeepSeek keep no prompts or outputs and never train on them. Billing metadata only.</small></span></TableCell>
+          </TableRow>
+          <TableRow className="cmp__row">
+            <TableHead scope="row" className="cmp__feat">Regions &amp; residency</TableHead>
+            <TableCell className="cmp__opt"><span class="cmp__val">Provider region: default<small>RouterPlus production regions include US and India. Model page lists provider region as default. No per-region latency published.</small></span></TableCell>
+            <TableCell className="cmp__opt"><span class="cmp__val">US only<small>Wafer inference zone is <code>geo-us</code>, with US provider residency. No per-region latency published.</small></span></TableCell>
+            <TableCell className="cmp__opt"><span class="cmp__val">Global edge<small>No provider region or per-region latency published.</small></span></TableCell>
+          </TableRow>
+          <TableRow className="cmp__row">
+            <TableHead scope="row" className="cmp__feat">Prompt caching</TableHead>
+            <TableCell className="cmp__opt"><span class="cmp__val">Provider-side, 98% off cached input<small>Cached input is $0.006 vs $0.30 per 1M. Same route first, session IDs passed through, and waits up to 5 s before moving. See <a href={data.sources.routerplusCaching} target="_blank" rel="noreferrer">prompt caching</a>.</small></span></TableCell>
+            <TableCell className="cmp__opt"><span class="cmp__val">Implicit, 98% off cached input<small>DeepSeek caches repeated prefixes automatically. Cached input is $0.003 vs $0.15 per 1M. <code>x-session-affinity</code> keeps cache locality. See <a href={data.sources.vercelCaching} target="_blank" rel="noreferrer">caching rules</a>.</small></span></TableCell>
+            <TableCell className="cmp__opt"><span class="cmp__val">Implicit DeepSeek cache<small>Cached input is $0.006 vs $0.30 ($0.003 vs $0.15 off-peak); cache write fee is $0. Metered at list price.</small></span></TableCell>
+          </TableRow>
+          <TableRow className="cmp__row">
+            <TableHead scope="row" className="cmp__feat">Cache hit rate</TableHead>
+            <TableCell className="cmp__opt"><span class="cmp__val">Not published<small>{data.speed.routerplus.cacheNote}; cache reads reported as cached tokens</small></span></TableCell>
+            <TableCell className="cmp__opt"><span class="cmp__val">{data.speed.vercel.cacheHitRatePct}% on Wafer<small>Measured by Vercel AI Gateway for DeepSeek</small></span></TableCell>
+            <TableCell className="cmp__opt"><span class="cmp__val">Not published<small>Cached input is $0.006 vs $0.30 input; cache reads metered at list price</small></span></TableCell>
+          </TableRow>
+          <TableRow className="cmp__row">
+            <TableHead scope="row" className="cmp__feat">Unlock &amp; renewal</TableHead>
+            <TableCell className="cmp__opt"><span class="cmp__val">20% max in first 24 hours<small>Upgrade starts at once and adds leftover usage. Smaller plan starts at renewal. No rollover at renewal. Cancel runs to paid month end. See <a href={data.sources.routerplusTerms} target="_blank" rel="noreferrer">pass terms</a>.</small></span></TableCell>
+            <TableCell className="cmp__opt"><span class="cmp__val">No initial unlock cap<small>Pro prorates the first charge and allowance for days left. Hobby pays the full month. Resets each billing period with no rollover; cancel runs to period end with no refund. See <a href={data.sources.vercelBilling} target="_blank" rel="noreferrer">billing</a>.</small></span></TableCell>
+            <TableCell className="cmp__opt"><span class="cmp__val">Monthly<small>Lite is $4.9 a month. Upgrade starts at once and usage counts toward the new plan. No rollover; cancel runs to paid period end. See <a href={data.sources.openkodoBilling} target="_blank" rel="noreferrer">billing</a>.</small></span></TableCell>
+          </TableRow>
+          <TableRow className="cmp__row">
+            <TableHead scope="row" className="cmp__feat">Routing &amp; fallback</TableHead>
+            <TableCell className="cmp__opt"><span class="cmp__val">No silent model substitution<small>Exact pass model ID. Fails over across zero-retention providers. Routing-policy keys use credit, not the pass. See <a href={data.sources.routerplusRouting} target="_blank" rel="noreferrer">routing</a>.</small></span></TableCell>
+            <TableCell className="cmp__opt"><span class="cmp__val">Token Pass first, then fallback<small>Standard keys fail over to AI Gateway credits. Scoped keys never fail over. Pin DeepSeek or use the alias that follows the latest snapshot. See <a href={data.sources.vercelRouting} target="_blank" rel="noreferrer">routing</a>.</small></span></TableCell>
+            <TableCell className="cmp__opt"><span class="cmp__val">Exact upstream model<small>One key; no provider choice published. Upstream errors return 502/503. Wallet overflow applies after the plan or model cap. See <a href={data.sources.openkodoApi} target="_blank" rel="noreferrer">API docs</a>.</small></span></TableCell>
+          </TableRow>
+          <TableRow className="cmp__row">
+            <TableHead scope="row" className="cmp__feat">API features</TableHead>
+            <TableCell className="cmp__opt"><span class="cmp__val">OpenAI, Anthropic; Responses preview<small>Tools, vision, structured output, reasoning. Chat requests up to 32 MB on the pass. Batch, paid server tools, and routing-policy keys use credit. See <a href={data.sources.routerplusCompat} target="_blank" rel="noreferrer">compatibility</a>.</small></span></TableCell>
+            <TableCell className="cmp__opt"><span class="cmp__val">OpenAI, Anthropic, Responses<small>Tools, parallel tool calls, vision, structured output, reasoning. No batch on Wafer. Fast variants are not covered by the pass.</small></span></TableCell>
+            <TableCell className="cmp__opt"><span class="cmp__val">Chat, Responses, Anthropic<small>Streaming, tools, vision, structured output, reasoning efforts none/low/high/max. Claude and GPT are excluded on Lite.</small></span></TableCell>
+          </TableRow>
+          <TableRow className="cmp__row">
+            <TableHead scope="row" className="cmp__feat">Reliability &amp; support</TableHead>
+            <TableCell className="cmp__opt"><span class="cmp__val">99.63–99.94% provider uptime<small>24h figures on the model page for zero-retention providers. Support is by <a href={data.sources.routerplusSupport} target="_blank" rel="noreferrer">contact form</a>. SLAs are by contract. No RouterPlus status page found.</small></span></TableCell>
+            <TableCell className="cmp__opt"><span class="cmp__val">99.99% uptime, last 24h<small>Live uptime and status per model, measured from gateway traffic. Support through the dashboard. No fleet-wide SLA is published. See <a href={data.sources.vercelUptime} target="_blank" rel="noreferrer">uptime</a> and <a href={data.sources.vercelEndpointsApi} target="_blank" rel="noreferrer">endpoints API</a>.</small></span></TableCell>
+            <TableCell className="cmp__opt"><span class="cmp__val"><span data-bind="openkodo-uptime">{data.speed.openkodo.uptime30dPct}%</span> 30-day uptime<small><span data-bind="openkodo-incidents">{data.speed.openkodo.incidents90d}</span> incidents in 90 days. Email support; SLA on Enterprise. <a href={data.sources.openkodoStatus} target="_blank" rel="noreferrer">Status page</a>.</small></span></TableCell>
+          </TableRow>
+          <TableRow className="cmp__row">
+            <TableHead scope="row" className="cmp__feat">First token / latency</TableHead>
+            <TableCell className="cmp__opt"><span class="cmp__val">{data.speed.routerplus.ttftClaim}<small>CEO claim; provider TTFB p50 {data.speed.routerplus.providerTtfbP50}</small></span></TableCell>
+            <TableCell className="cmp__opt"><span class="cmp__val">{data.speed.vercel.latencySeconds} s<small>Latency on Wafer, the Token Pass provider</small></span></TableCell>
+            <TableCell className="cmp__opt"><span class="cmp__val"><span data-bind="openkodo-ttft">{data.speed.openkodo.ttftSeconds}</span> s<small>Status page Lite/Go/Pro tier median; not model-specific</small></span></TableCell>
+          </TableRow>
+          <TableRow className="cmp__row">
+            <TableHead scope="row" className="cmp__feat">Output speed</TableHead>
+            <TableCell className="cmp__opt"><span class="cmp__val">About {data.speed.routerplus.measuredTps} tok/s measured<small>{data.speed.routerplus.typicalTps} tok/s typical claim; Pass Max test</small></span></TableCell>
+            <TableCell className="cmp__opt"><span class="cmp__val">{data.speed.vercel.throughputTps} tok/s<small>Wafer route, Vercel AI Gateway</small></span></TableCell>
+            <TableCell className="cmp__opt"><span class="cmp__val"><span data-bind="openkodo-tps">{data.speed.openkodo.throughputTps}</span> tok/s<small>Status tier median; homepage claims up to 200+ tok/s</small></span></TableCell>
+          </TableRow>
+          <TableRow className="cmp__row">
+            <TableHead scope="row" className="cmp__feat">Context / max output</TableHead>
+            <TableCell className="cmp__opt"><span class="cmp__val">1.04M / 944K<small>RouterPlus model page</small></span></TableCell>
+            <TableCell className="cmp__opt"><span class="cmp__val">1M / 1M<small>Vercel model page</small></span></TableCell>
+            <TableCell className="cmp__opt"><span class="cmp__val">1M / 393K<small>OpenKodo model catalog</small></span></TableCell>
+          </TableRow>
+          <TableRow className="cmp__row">
+            <TableHead scope="row" className="cmp__feat">After the allowance</TableHead>
+            <TableCell className="cmp__opt"><span class="cmp__val">Prepaid credit<small>$0.04 in · $0.0008 cached · $0.16 out per 1M; then stops until renewal</small></span></TableCell>
+            <TableCell className="cmp__opt"><span class="cmp__val">AI Gateway credits<small>Standard keys fall back; scoped keys stop with 429 or 403</small></span></TableCell>
+            <TableCell className="cmp__opt"><span class="cmp__val">1:1 Wallet credit<small>List price, 0% fee. $10–$500 top-ups never expire; without credit requests stop until renewal.</small></span></TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
       <p class="cmp__sources">
-        Speed figures checked {data.speed.checked}: Vercel <a href={data.sources.vercelWafer} target="_blank" rel="noreferrer">Wafer provider page</a> and <a href={data.sources.vercelModel} target="_blank" rel="noreferrer">model page</a>; RouterPlus <a href={data.sources.routerplusModel} target="_blank" rel="noreferrer">model page</a> and <a href={data.sources.routerplusSpeedTest} target="_blank" rel="noreferrer">Sulat speed test</a>.
+        Speed figures checked {data.speed.checked}: Vercel <a href={data.sources.vercelWafer} target="_blank" rel="noreferrer">Wafer provider page</a> and <a href={data.sources.vercelModel} target="_blank" rel="noreferrer">model page</a>; RouterPlus <a href={data.sources.routerplusModel} target="_blank" rel="noreferrer">model page</a> and <a href={data.sources.routerplusSpeedTest} target="_blank" rel="noreferrer">Sulat speed test</a>; OpenKodo <a href={data.sources.openkodoStatus} target="_blank" rel="noreferrer">status page</a> and <a href={data.sources.openkodoModelsApi} target="_blank" rel="noreferrer">model catalog</a>.
         Pass terms checked December 29, 2026. Cache TTL and minimum prompt length are provider-set and not published.
       </p>
       <ParetoChart />

@@ -11,6 +11,7 @@ export interface CalcFigures {
   off: Rates;
   vercelLimit: number;
   routerplusLimit: number;
+  openkodoLimit: number;
 }
 
 type Axis = "input" | "cached" | "output";
@@ -63,6 +64,13 @@ export function Calculator({
 
   const passes = [
     {
+      id: "routerplus",
+      label: "RouterPlus Pass",
+      icon: "/assets/icons/routerplus.png",
+      bill: peakBill,
+      limit: fig.routerplusLimit,
+    },
+    {
       id: "vercel",
       label: "Vercel Token Pass",
       icon: "/assets/icons/vercel.svg",
@@ -70,11 +78,12 @@ export function Calculator({
       limit: fig.vercelLimit,
     },
     {
-      id: "routerplus",
-      label: "RouterPlus Pass",
-      icon: "/assets/icons/routerplus.png",
+      id: "openkodo",
+      label: "OpenKodo Lite",
+      icon: "/assets/icons/openkodo.svg",
       bill: peakBill,
-      limit: fig.routerplusLimit,
+      limit: fig.openkodoLimit,
+      note: "Metered at DeepSeek list price, so off-peak hours stretch the same $40 to $80 of peak-rate usage.",
     },
   ];
 
@@ -151,15 +160,16 @@ export function Calculator({
                   <i style={{ width: pct.toFixed(1) + "%" }} />
                 </div>
                 <p className="calc__note">{note}</p>
+                {pass.note ? <p className="calc__note">{pass.note}</p> : null}
               </div>
             );
           })}
         </div>
 
         <p className="calc__basis">
-          Vercel's bar compares the off-peak bill with its $50 off-peak allowance. RouterPlus's bar
-          compares the peak bill with its $125 peak allowance. Both allowances are the same $100 and
-          $125 shown above.
+          RouterPlus and OpenKodo compare the peak bill with their $125 and $40 allowances. Vercel's
+          bar compares the off-peak bill with its $50 off-peak allowance. OpenKodo charges list
+          price, so its $40 stretches to $80 of peak-rate usage off-peak.
         </p>
       </div>
     </div>

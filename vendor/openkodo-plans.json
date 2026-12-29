@@ -1,0 +1,31 @@
+{
+  "plans": [
+    {
+      "code": "lite",
+      "price_cents": 490,
+      "annual_price_cents": 4900,
+      "included_credits_micros": 40000000,
+      "max_api_keys": 5,
+      "max_concurrency": 3,
+      "requests_per_minute": 60,
+      "credits_per_5h_micros": 4000000,
+      "credits_per_week_micros": 10000000,
+      "is_active": true
+    }
+  ],
+  "models": [
+    {
+      "code": "deepseek-v4.1-flash-1214",
+      "input_price_micros_per_mtok": 300000,
+      "cached_input_price_micros_per_mtok": 6000,
+      "cache_write_price_micros_per_mtok": 0,
+      "output_price_micros_per_mtok": 1200000,
+      "offpeak_input_price_micros_per_mtok": 150000,
+      "offpeak_cached_input_price_micros_per_mtok": 3000,
+      "offpeak_output_price_micros_per_mtok": 600000,
+      "context_window": 1000000,
+      "max_output": 393216,
+      "zero_data_retention": true
+    }
+  ]
+}

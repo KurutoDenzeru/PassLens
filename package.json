@@ -20,7 +20,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "update": "bun scripts/update.ts",
-    "serve": "node scripts/serve.mjs"
+    "serve": "bun scripts/serve.ts"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.11",

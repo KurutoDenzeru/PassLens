@@ -1,6 +1,6 @@
 ![PassLens](./docs/banner.webp)
 
-🌐 Dynamic comparison of the $5 Vercel Token Pass and RouterPlus Pass for DeepSeek V4.1 Flash 1214, powered by Astro, TypeScript, React, and Bun.
+🌐 Dynamic comparison of RouterPlus Pass, Vercel Token Pass, and OpenKodo Lite for DeepSeek V4.1 Flash, powered by Astro, TypeScript, React, and Bun.
 
 [![Astro](https://shieldcn.dev/badge/Astro-7-ff5d01.svg?variant=branded&size=xs&logo=astro)](https://astro.build/)
 [![TypeScript](https://shieldcn.dev/badge/TypeScript-strict-3178c6.svg?variant=branded&size=xs&logo=typescript)](https://www.typescriptlang.org/)
@@ -26,7 +26,7 @@ bun run dev
 ```
 
 Open [http://localhost:4321](http://localhost:4321) to view the app. Refresh
-works in dev through the read relay mounted by `astro.config.mjs`.
+works in dev through the read relay mounted by `astro.config.ts`.
 
 ## 📦 Build for Production
 
@@ -54,11 +54,14 @@ Use `bun run lint:fix` and `bun run fmt` to apply supported fixes.
 
 ## 📊 The comparison
 
-- Vercel Token Pass costs $5/month for a $100 allowance on DeepSeek V4.1 Flash 1214.
-- RouterPlus Pass costs $5/month for a $125 allowance on the same model.
+- RouterPlus Pass costs $5/month for a $125 allowance on DeepSeek V4.1 Flash, with 5 concurrent requests.
+- Vercel Token Pass costs $5/month for a $100 allowance on the same model.
+- OpenKodo Lite costs $4.9/month for a $40 DeepSeek allowance, with 10% per 5h and 25% per 7d caps.
 - Each pass counts usage on its own rate basis, shown in the pass table.
-- Vercel bills off-peak rates 24/7 and serves the model through Wafer.
 - RouterPlus bills peak rates all day and uses native FP8 weights with FP4 routed experts.
+- Vercel bills off-peak rates 24/7 and serves the model through Wafer.
+- OpenKodo bills DeepSeek list rates, so off-peak hours double the tokens its $40 buys.
+- OpenKodo Lite also serves GLM 5.3, Kimi K3.2 Flash, and Hunyuan from the same $40 cap.
 - Peak hours are Monday to Friday, 01:00 to 04:00 and 06:00 to 10:00 UTC.
 - Chinese public holidays count as off-peak for DeepSeek list rates.
 - Every figure in the page is stamped with the date it was read.

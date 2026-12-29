@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 type ProgressProps = Omit<ProgressPrimitive.Root.Props, "className"> & {
   className?: string;
   indicatorClassName?: string;
-  bindWidth?: "vercel" | "routerplus";
+  bindWidth?: string;
 };
 
 function Progress({ className, indicatorClassName, bindWidth, ...props }: ProgressProps) {
