@@ -1,10 +1,10 @@
 {
-  "name": "Kodeverse: what a ten-dollar coding plan gets you",
+  "name": "Kodeverse: Vercel Token Pass vs RouterPlus Pass for DeepSeek",
   "short_name": "Kodeverse",
-  "description": "OpenCode Go and Command Code GOAT compared model by model.",
+  "description": "Dated comparison of the $5 Vercel Token Pass and RouterPlus Pass for DeepSeek V4.1 Flash 1214.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0f0e0d",
-  "theme_color": "#0a0a0a",
-  "icons": [{ "src": "/brand.webp", "sizes": "512x512", "type": "image/webp", "purpose": "any" }]
+  "background_color": "#faf9f5",
+  "theme_color": "#faf9f5",
+  "icons": [{ "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
 }

@@ -1,176 +1,251 @@
 ---
-import "@/styles/global.css"
-import { Toaster } from "@/components/ui/toast"
-import marks from "../components/compare/marks.svg?raw";
-import providerMarks from "../components/compare/provider-logos.svg?raw";
-import plansJson from "../data/plans.json"
-import type { PlanData } from "@/lib/types"
+import data from "../data/deepseek.json";
 
-// The JSON import arrives untyped, so it is read through the data model the
-// rest of the page uses.
-const plans = plansJson as PlanData
-
-// One place for the page's identity, so the head, the JSON-LD and the sitemap
-// cannot disagree about a title, a description or a date.
-const SITE = import.meta.env.SITE ?? ""
-const url = (path: string) => (SITE ? new URL(path, SITE).href : path)
-const canonical = url("/")
-const ogImage = url("/OpenGraph.webp")
-const title = "What a ten-dollar coding plan gets you"
+const DEFAULT_SITE = "https://kode-verse.netlify.app";
+const SITE = import.meta.env.SITE ?? DEFAULT_SITE;
+const url = (path: string) => new URL(path, SITE).href;
+const canonical = url("/");
+const ogImage = url("/og.jpg");
+const title = "Vercel Token Pass vs RouterPlus Pass for DeepSeek";
 const description =
-  "OpenCode Go and Command Code GOAT compared model by model. Where the token prices differ it is shown per model, so the rest of the comparison is allowance alone."
+  "Compare the $5 Vercel Token Pass and RouterPlus Pass for DeepSeek V4.1 Flash 1214: monthly usage, five-hour caps, speed, cache hit rate, and availability.";
 const keywords = [
-  "OpenCode Go",
-  "Command Code GOAT",
-  "coding plan comparison",
+  "Vercel Token Pass",
+  "RouterPlus Pass",
+  "DeepSeek V4.1 Flash",
+  "DeepSeek pricing",
+  "DeepSeek coding plan",
   "AI coding subscription",
-  "token pricing",
-  "model allowance",
-  "LLM usage limits",
-]
-const modified = new Date(plans.fetchedAt).toISOString()
-const models = plans.models.length
-const comparableCount = plans.models.filter(
-  (m) => plans.plans.filter((p) => m.plans[p.id] && typeof m.plans[p.id]!.monthly === "number").length >= 2,
-).length
+  "Vercel vs RouterPlus",
+];
+const modified = new Date(data.fetchedAt).toISOString();
+const socials = [
+  "https://github.com/KurutoDenzeru",
+  "https://www.instagram.com/krtclcdy",
+  "https://linkedin.com/in/kurtcalacday/",
+];
 
-// schema.org structured data: what this page is, who publishes it, and what
-// the figures are. Dates come from the same read stamp the footer shows, so a
-// crawler and a reader see one freshness claim.
+const organizationId = url("/#org");
+const websiteId = url("/#site");
+const webpageId = url("/#page");
+const datasetId = url("/#data");
+const productsId = url("/#products");
+const vercelPass = data.passes.find((p) => p.id === "vercel")!;
+const routerplusPass = data.passes.find((p) => p.id === "routerplus")!;
+
 const structured = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Organization",
-      "@id": url("/#org"),
+      "@id": organizationId,
       name: "Kodeverse",
       url: canonical,
+      logo: url("/favicon.svg"),
+      sameAs: socials,
     },
     {
       "@type": "WebSite",
-      "@id": url("/#site"),
+      "@id": websiteId,
       url: canonical,
       name: "Kodeverse",
       description,
       inLanguage: "en",
-      publisher: { "@id": url("/#org") },
+      publisher: { "@id": organizationId },
     },
     {
       "@type": "WebPage",
-      "@id": url("/#page"),
+      "@id": webpageId,
       url: canonical,
       name: title,
       description,
-      isPartOf: { "@id": url("/#site") },
+      isPartOf: { "@id": websiteId },
       dateModified: modified,
       primaryImageOfPage: { "@type": "ImageObject", url: ogImage, width: 1200, height: 630 },
-      about: plans.plans.map((p) => ({ "@type": "Product", name: p.label, description: p.note })),
+      mainEntity: { "@id": productsId },
+      about: [
+        { "@type": "Thing", name: "Vercel Token Pass" },
+        { "@type": "Thing", name: "RouterPlus Pass" },
+        { "@type": "Thing", name: "DeepSeek V4.1 Flash 1214" },
+      ],
+    },
+    {
+      "@type": "ItemList",
+      "@id": productsId,
+      name: "$5 DeepSeek V4.1 Flash passes compared",
+      numberOfItems: 2,
+      itemListElement: [
+        {
+          "@type": "ListItem",
+          position: 1,
+          item: {
+            "@type": "Product",
+            name: vercelPass.label,
+            description: vercelPass.scope,
+            brand: { "@type": "Brand", name: vercelPass.vendor },
+            offers: {
+              "@type": "Offer",
+              price: vercelPass.price,
+              priceCurrency: "USD",
+              url: vercelPass.src,
+              availability: "https://schema.org/InStock",
+            },
+          },
+        },
+        {
+          "@type": "ListItem",
+          position: 2,
+          item: {
+            "@type": "Product",
+            name: routerplusPass.label,
+            description: routerplusPass.scope,
+            brand: { "@type": "Brand", name: routerplusPass.vendor },
+            offers: {
+              "@type": "Offer",
+              price: routerplusPass.price,
+              priceCurrency: "USD",
+              url: routerplusPass.src,
+              availability: "https://schema.org/OutOfStock",
+            },
+          },
+        },
+      ],
     },
     {
       "@type": "Dataset",
-      "@id": url("/#data"),
-      name: "Coding plan allowances by model",
+      "@id": datasetId,
+      name: "Vercel Token Pass and RouterPlus Pass for DeepSeek V4.1 Flash 1214",
       description:
-        "Per-model token prices, monthly credit and request estimates for OpenCode Go and Command Code GOAT, read from each vendor's plan page.",
+        "Monthly value, five-hour caps, rate limits, speed, cache hit rate and availability for two $5 DeepSeek V4.1 Flash 1214 passes, read from vendor and measured sources.",
       keywords,
-      creator: { "@id": url("/#org") },
+      creator: { "@id": organizationId },
       dateModified: modified,
       temporalCoverage: modified,
       isAccessibleForFree: true,
       variablesMeasured: [
-        "Monthly credit (USD)",
-        "Estimated requests per 5 hours",
-        "Estimated requests per week",
-        "Estimated requests per month",
-        "Input price per 1M tokens (USD)",
-        "Output price per 1M tokens (USD)",
-        "Cache read price per 1M tokens (USD)",
+        "Monthly value at DeepSeek peak rates (USD)",
+        "Monthly value at DeepSeek off-peak rates (USD)",
+        "Five-hour window cap (USD)",
+        "Requests at once",
+        "Requests per minute",
+        "Tokens per minute",
+        "First token latency",
+        "Output tokens per second",
+        "Cache hit rate (%)",
+        "Context window tokens",
+        "New subscription availability",
       ],
-      includedInDataCatalog: { "@id": url("/#site") },
+      includedInDataCatalog: { "@id": websiteId },
     },
   ],
-}
+};
 ---
 
-<script is:inline>
-  // Theme class before first paint: system preference, then whatever the
-  // reader pinned last visit. The toggle in the nav only flips this class.
-  (() => {
-    let saved = null;
-    try { saved = localStorage.getItem("plan-compare.theme"); } catch {}
-    const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-    document.documentElement.classList.toggle("dark", dark);
-  })();
-</script>
-
-<html lang="en">
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft" data-ground="sand" data-buttons="arrow" data-motion>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords.join(", ")} />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <meta name="author" content="Kodeverse" />
+    <meta name="creator" content="Kodeverse" />
+    <meta name="publisher" content="Kodeverse" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <meta name="theme-color" content="#faf9f5" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#141413" media="(prefers-color-scheme: dark)" />
+    <meta name="color-scheme" content="light dark" />
 
-    {/* Canonical and its alternate. The alternate is the same page under its
-        default locale, which is the honest set for a single-locale document:
-        no translated variant is claimed. */}
     <link rel="canonical" href={canonical} />
     <link rel="alternate" hreflang="x-default" href={canonical} />
     <link rel="alternate" hreflang="en" href={canonical} />
 
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <meta name="keywords" content={keywords.join(", ")} />
-
-    {/* Authors and the publisher. Both name this project, which is who wrote
-        and who publishes the comparison; no person is invented. */}
-    <meta name="author" content="Kodeverse" />
-    <meta name="creator" content="Kodeverse" />
-    <meta name="publisher" content="Kodeverse" />
-
-    {/* Robots: indexable, followed, and previewed at full size. The page is a
-        public comparison, so nothing here asks a crawler to hold back. */}
-    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1" />
-
-    <link rel="icon" type="image/webp" href="/brand.webp" />
-    <link rel="apple-touch-icon" href="/brand.webp" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
     <link rel="manifest" href="/manifest.webmanifest" />
 
-    {/* Theme colour follows the page tokens, one per mode. */}
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
-    <meta name="color-scheme" content="light dark" />
+    <script is:inline>
+      (() => {
+        let saved = null;
+        try { saved = localStorage.getItem("kodeverse.theme"); } catch {}
+        const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        document.documentElement.dataset.tone = dark ? "dark" : "light";
+      })();
+    </script>
 
-    {/* Open Graph, complete: the crawler's own preview is built from these. */}
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Kodeverse" />
-    <meta property="og:locale" content="en" />
+    <meta property="og:locale" content="en_US" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:type" content="image/webp" />
+    <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="What a ten-dollar coding plan gets you, by Kodeverse" />
-
-    {/* Twitter uses the same card and image as Open Graph. */}
+    <meta property="og:image:alt" content="Kodeverse comparison of the $5 Vercel Token Pass and RouterPlus Pass for DeepSeek V4.1 Flash 1214" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:image:alt" content="What a ten-dollar coding plan gets you, by Kodeverse" />
+    <meta name="twitter:image:alt" content="Kodeverse comparison of the $5 Vercel Token Pass and RouterPlus Pass for DeepSeek V4.1 Flash 1214" />
 
-    <meta name="generator" content={Astro.generator} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap"
+      rel="stylesheet"
+    />
 
-    {/* schema.org structured data, set as text so nothing escapes twice. */}
-    <script type="application/ld+json" set:html={JSON.stringify(structured)} />
+    <link rel="stylesheet" href="/assets/system.css" />
+    <link rel="stylesheet" href="/assets/ui/cards.css" />
+    <link rel="stylesheet" href="/assets/motion/motion.css" />
+    <link rel="stylesheet" href="/assets/backgrounds/backgrounds.css" />
+    <link rel="stylesheet" href="/assets/layout/layout.css" />
+    <link rel="stylesheet" href="/assets/icons/icon.css" />
+
+    <style is:inline>
+      /* Claude-style warm ivory ground, ink text, rust accent, serif headlines.
+         Light is the default; html[data-theme="dark"] flips the same tokens. */
+      :root {
+        color-scheme: light;
+        --p-bg: #faf9f5; --p-surface: #f0eee6; --p-ink: #141413; --p-muted: #6b6860;
+        --p-accent: #c15f3c; --p-accent-ink: #ffffff; --p-action: #ad4f2d; --p-action-ink: #ffffff;
+        --p-inv-bg: #141413; --p-inv-surface: #1f1e1d; --p-inv-ink: #faf9f5; --p-inv-muted: #a8a49b;
+        --p-inv-accent: #e8a587; --p-inv-accent-ink: #141413; --p-inv-action: #e8a587; --p-inv-action-ink: #141413;
+        --ground-bg: #e9e0d2; --ground-surface: #f0eee6; --ground-ink: #2a2622; --ground-muted: #5a534a; --ground-accent: #ad4f2d;
+        --font-display: "Newsreader", "Iowan Old Style", Georgia, serif;
+        --font-text: "Geist", system-ui, sans-serif;
+        --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+        --display-weight: 400;
+        --display-tracking: -0.02em;
+        --display-tracking-xl: -0.03em;
+      }
+      html[data-theme="dark"] {
+        color-scheme: dark;
+        --p-bg: #141413; --p-surface: #1f1e1d; --p-ink: #faf9f5; --p-muted: #a8a49b;
+        --p-accent: #d97757; --p-accent-ink: #141413; --p-action: #d97757; --p-action-ink: #141413;
+        --p-inv-bg: #0c0c0b; --p-inv-surface: #1a1918; --p-inv-ink: #faf9f5; --p-inv-muted: #a8a49b;
+        --p-inv-accent: #d97757; --p-inv-accent-ink: #141413; --p-inv-action: #d97757; --p-inv-action-ink: #141413;
+        --ground-bg: #2a2622; --ground-surface: #1f1e1d; --ground-ink: #faf9f5; --ground-muted: #a8a49b; --ground-accent: #d97757;
+      }
+    </style>
+    <link rel="stylesheet" href="/styles/page.css" />
+
+    <script is:inline>
+      document.documentElement.classList.add("m-enter");
+      setTimeout(() => document.documentElement.classList.add("m-enter-done"), 700);
+    </script>
+
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(structured)} />
+    <script is:inline src="/assets/backgrounds/backgrounds.js"></script>
   </head>
   <body>
-    <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute" set:html={marks} />
-    <svg aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute" set:html={providerMarks} />
     <slot />
-    {/* client:load, not a server render: the island calls the same toast
-        manager from its click handler, and a server-rendered Toaster would
-        never re-render for it. */}
-    <Toaster client:load />
   </body>
 </html>

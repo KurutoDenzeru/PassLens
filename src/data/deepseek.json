@@ -1,0 +1,141 @@
+{
+  "fetchedAt": "2026-12-29T13:30:04.451Z",
+  "checked": "December 29, 2026",
+  "model": {
+    "name": "DeepSeek V4.1 Flash 1214",
+    "short": "V4.1 Flash 1214",
+    "slug": "deepseek/deepseek-v4.1-flash-1214",
+    "ratesOffPeak": {
+      "input": 0.15,
+      "cached": 0.003,
+      "output": 0.6
+    },
+    "ratesPeak": {
+      "input": 0.3,
+      "cached": 0.006,
+      "output": 1.2
+    },
+    "peakHours": "Monday to Friday, 01:00 to 04:00 and 06:00 to 10:00 UTC. Chinese public holidays are off-peak."
+  },
+  "passes": [
+    {
+      "id": "vercel",
+      "label": "Vercel Token Pass",
+      "short": "Vercel",
+      "vendor": "Vercel",
+      "price": 5,
+      "src": "https://vercel.com/docs/ai-gateway/token-pass",
+      "peakValue": 100,
+      "offPeakValue": 50,
+      "fiveHourPct": 0.2,
+      "fiveHourPeakValue": 20,
+      "availability": "Open to new Hobby and Pro teams",
+      "scope": "One shared allowance across nine featured models",
+      "windowNote": "Fixed five-hour window capped at 20% of the monthly allowance. Starts on your first request when no window is active.",
+      "concurrency": null,
+      "rpm": null,
+      "tpm": null,
+      "precision": null,
+      "overage": "Standard credentials fall back to AI Gateway credits. Token Pass-scoped keys fail with 429 until the window resets, or 403 until the next billing period."
+    },
+    {
+      "id": "routerplus",
+      "label": "RouterPlus Pass",
+      "short": "RouterPlus",
+      "vendor": "RouterPlus",
+      "price": 5,
+      "src": "https://routerplus.com/deepseek-pass/",
+      "peakValue": 125,
+      "offPeakValue": 62.5,
+      "fiveHourPct": null,
+      "fiveHourPeakValue": null,
+      "availability": "Paused for new buyers. Existing passes keep working and renew.",
+      "scope": "Covers DeepSeek V4.1 Flash 1214 only",
+      "windowNote": "No five-hour or weekly limit. The first 24 hours after purchase allow up to 20% of the allowance.",
+      "concurrency": 5,
+      "rpm": 60,
+      "tpm": 6000000,
+      "precision": "FP8, with FP4 routed experts",
+      "overage": "Requests continue with prepaid credit at $0.04 input, $0.0008 cached input and $0.16 output per 1M tokens. Without credit, requests stop until renewal."
+    }
+  ],
+  "tiers": [
+    {
+      "label": "Vercel Token Pass Plus",
+      "vendor": "Vercel",
+      "price": 20,
+      "peakValue": 200,
+      "offPeakValue": 100,
+      "fiveHourPct": null,
+      "src": "https://vercel.com/docs/ai-gateway/token-pass"
+    },
+    {
+      "label": "RouterPlus Pass Plus",
+      "vendor": "RouterPlus",
+      "price": 10,
+      "peakValue": 260,
+      "offPeakValue": 130,
+      "fiveHourPct": null,
+      "concurrency": 10,
+      "rpm": 120,
+      "src": "https://routerplus.com/deepseek-pass/"
+    },
+    {
+      "label": "RouterPlus Pass Max",
+      "vendor": "RouterPlus",
+      "price": 50,
+      "peakValue": 1500,
+      "offPeakValue": 750,
+      "fiveHourPct": null,
+      "concurrency": 20,
+      "rpm": 300,
+      "src": "https://routerplus.com/deepseek-pass/"
+    }
+  ],
+  "exampleMonth": {
+    "input": 130,
+    "cached": 1300,
+    "output": 65
+  },
+  "speed": {
+    "checked": "December 29, 2026",
+    "vercel": {
+      "latencySeconds": 0.8,
+      "throughputTps": 185,
+      "cacheHitRatePct": 96.5,
+      "contextTokens": 1048576,
+      "maxOutputTokens": 1048576,
+      "tokensPerMinute": null,
+      "route": "Wafer, the Token Pass provider",
+      "source": "https://vercel.com/ai-gateway/models/providers/wafer",
+      "metricsSource": "https://vercel.com/ai-gateway/models/deepseek/deepseek-v4.1-flash-1214",
+      "modelSource": "https://vercel.com/ai-gateway/models/deepseek/deepseek-v4.1-flash-1214"
+    },
+    "routerplus": {
+      "ttftClaim": "Under 2 s claimed",
+      "typicalTps": 250,
+      "measuredTps": 290,
+      "cacheHitRatePct": null,
+      "cacheNote": "Cached input is $0.006 vs $0.30 input, 98% less at peak",
+      "providerTtfbP50": "994 to 2,669 ms",
+      "contextTokens": 1040000,
+      "maxOutputTokens": 944000,
+      "tokensPerMinute": 6000000,
+      "route": "RouterPlus gateway, 4 providers listed",
+      "source": "https://news.sulat.com/2026/12/29/routerplus-deepseek-pass/",
+      "modelSource": "https://app.routerplus.com/models/deepseek/deepseek-v4.1-flash-1214"
+    }
+  },
+  "sources": {
+    "vercel": "https://vercel.com/docs/ai-gateway/token-pass",
+    "vercelChangelog": "https://vercel.com/changelog/token-pass-now-starts-at-5-for-up-to-100-in-tokens",
+    "vercelWafer": "https://vercel.com/ai-gateway/models/providers/wafer",
+    "vercelModel": "https://vercel.com/ai-gateway/models/deepseek/deepseek-v4.1-flash-1214",
+    "routerplus": "https://routerplus.com/deepseek-pass/",
+    "routerplusTerms": "https://app.routerplus.com/pass/terms",
+    "routerplusVsVercel": "https://routerplus.com/deepseek-pass/vs-vercel-token-pass/",
+    "routerplusModel": "https://app.routerplus.com/models/deepseek/deepseek-v4.1-flash-1214",
+    "routerplusSpeedTest": "https://news.sulat.com/2026/12/29/routerplus-deepseek-pass/",
+    "deepseekPricing": "https://api-docs.deepseek.com/quick_start/pricing"
+  }
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "file": "aws.svg",
+    "icon": "logos:aws",
+    "name": "AWS",
+    "kind": "colour",
+    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+    "author": "Gil Barbara",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/gilbarbara/logos",
+    "trademark": true,
+    "markUrl": "https://aws.amazon.com/"
+  },
+  {
+    "file": "deepseek.svg",
+    "icon": "logos:deepseek-icon",
+    "name": "DeepSeek",
+    "kind": "colour",
+    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+    "author": "Gil Barbara",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/gilbarbara/logos",
+    "trademark": true,
+    "markUrl": "https://www.deepseek.com/en/"
+  },
+  {
+    "file": "moonshot-ai-icon.svg",
+    "icon": "logos:moonshot-ai-icon",
+    "name": "Moonshot Ai",
+    "kind": "colour",
+    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+    "author": "Gil Barbara",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/gilbarbara/logos",
+    "trademark": true,
+    "markUrl": "https://www.moonshot.ai/"
+  },
+  {
+    "file": "routerplus.png",
+    "icon": "site-favicon",
+    "name": "RouterPlus",
+    "kind": "colour",
+    "source": "https://routerplus.com/_ploy_static/favicon-4069e423ac5d5c842ca19ff64844f451175266321f42e60f0482bee0d4f13925.png",
+    "author": "RouterPlus",
+    "licence": "trademark, nominative use",
+    "url": "https://routerplus.com/",
+    "trademark": true,
+    "markUrl": "https://routerplus.com/"
+  },
+  {
+    "file": "vercel.svg",
+    "icon": "logos:vercel-icon",
+    "name": "Vercel",
+    "kind": "colour",
+    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+    "author": "Gil Barbara",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/gilbarbara/logos",
+    "trademark": true,
+    "markUrl": "https://vercel.com/"
+  },
+  {
+    "file": "z-ai.svg",
+    "icon": "logos:z-ai",
+    "name": "Z Ai",
+    "kind": "colour",
+    "source": "gilbarbara/logos@d6960edc1b7309d392c76e40d3a320df7f9ff85c",
+    "author": "Gil Barbara",
+    "licence": "CC0-1.0",
+    "url": "https://github.com/gilbarbara/logos",
+    "trademark": true,
+    "markUrl": "https://z.ai"
+  }
+]

@@ -1,14 +1,14 @@
-// sitemap.xml. One page, so one entry; lastmod is the read stamp of the baked
-// figures, which is the only date this document genuinely has.
+// sitemap.xml. One page, so one entry; lastmod is the read stamp of the
+// baked figures, which is the only date this document genuinely has.
 
-import plans from "../data/plans.json";
+import data from "../data/deepseek.json";
 
 const SITE = import.meta.env.SITE ?? "";
 
 export const prerender = true;
 
 export function GET() {
-  const modified = new Date(plans.fetchedAt).toISOString();
+  const modified = new Date(data.fetchedAt).toISOString();
   const loc = SITE ? new URL("/", SITE).href : "/";
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

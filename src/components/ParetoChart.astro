@@ -1,0 +1,100 @@
+---
+// Pareto frontier: monthly price (x) against peak-rate value per dollar (y).
+// A point is dominated when another option is no more expensive and gives at
+// least as much per dollar. The frontier line joins the non-dominated points.
+import data from "../data/deepseek.json";
+import { passFrontier, type DeepseekData } from "../lib/deepseek";
+
+const frontier = passFrontier(data as DeepseekData);
+const prices = [...new Set(frontier.map((p) => p.price))].sort((a, b) => a - b);
+const yMax = 35;
+const yTicks = [0, 10, 20, 30];
+const nameOf = (p: (typeof frontier)[number]): string =>
+  p.vendor + (p.label.endsWith(" Plus") ? " Plus" : p.label.endsWith(" Max") ? " Max" : "");
+const xPct = (price: number) => ((prices.indexOf(price) + 0.5) / prices.length) * 100;
+const yPct = (multiple: number) => (multiple / yMax) * 100;
+
+const points = frontier.map((p) => ({
+  ...p,
+  name: nameOf(p),
+  multipleLabel: Math.round(p.multiple) + "x",
+  x: xPct(p.price),
+  y: yPct(p.multiple),
+}));
+const onFrontier = points.filter((p) => p.onFrontier).sort((a, b) => a.price - b.price);
+const linePath = onFrontier.map((p, i) => `${i === 0 ? "M" : "L"} ${p.x.toFixed(1)} ${(100 - p.y).toFixed(1)}`).join(" ");
+const aria =
+  "Pareto frontier of monthly price against peak-rate value per dollar. " +
+  points.map((p) => `${p.name} at $${p.price}: ${p.multipleLabel}, ${p.onFrontier ? "on the frontier" : "dominated"}`).join("; ") +
+  ".";
+---
+
+<div class="pareto">
+  <div class="pareto__head">
+    <div>
+      <h3>Pareto frontier</h3>
+      <p>A pass sits on the frontier when no other option is cheaper and gives more per dollar at the same time. Higher and further left is better.</p>
+    </div>
+    <ul class="pareto__frontier" aria-label="Passes on the frontier">
+      {onFrontier.map((p) => (
+        <li>{p.name} ${p.price} · {p.multipleLabel}</li>
+      ))}
+    </ul>
+  </div>
+
+  <div class="pareto__plot" role="img" aria-label={aria}>
+    <div class="pareto__gutter" aria-hidden="true">
+      <span class="pareto__unit">value per $1</span>
+      {yTicks.map((t) => (
+        <span class="pareto__ytick" style={`bottom:${(t / yMax) * 100}%`}>{t}x</span>
+      ))}
+      <span class="pareto__zero" aria-hidden="true"></span>
+    </div>
+
+    <div class="pareto__area" aria-hidden="true">
+      <svg class="pareto__lines" viewBox="0 0 100 100" preserveAspectRatio="none">
+        {yTicks.map((t) => (
+          <line
+            class="pareto__grid"
+            x1="0"
+            x2="100"
+            y1={100 - (t / yMax) * 100}
+            y2={100 - (t / yMax) * 100}
+            vector-effect="non-scaling-stroke"
+          />
+        ))}
+        <path class="pareto__line" d={linePath} vector-effect="non-scaling-stroke" />
+      </svg>
+      <span class="pareto__line-label" style={`left:${((onFrontier[1].x + onFrontier[2].x) / 2).toFixed(1)}%;bottom:${yPct(22)}%`}>Pareto frontier</span>
+      {points.map((p) => (
+        <div
+          class={`pareto__point pareto__point--${p.vendor.toLowerCase()} pareto__point--${p.id}${p.onFrontier ? " is-frontier" : " is-dominated"}`}
+          style={`left:${p.x.toFixed(1)}%;bottom:${p.y.toFixed(1)}%`}
+        >
+          <i class="pareto__dot"></i>
+          <span class="pareto__label">
+            <span class="pareto__label-full">{p.name} · {p.multipleLabel}</span>
+            <span class="pareto__label-short">${p.price} · {p.multipleLabel}</span>
+          </span>
+        </div>
+      ))}
+    </div>
+
+    <div class="pareto__xlabels" aria-hidden="true">
+      {prices.map((price) => (
+        <span style={`left:${xPct(price).toFixed(1)}%`}>${price}</span>
+      ))}
+    </div>
+  </div>
+
+  <div class="pareto__legend">
+    <span><i class="pareto__key pareto__key--frontier"></i>Filled: on the frontier</span>
+    <span><i class="pareto__key pareto__key--dominated"></i>Hollow: dominated on price and value per dollar</span>
+    <span>X axis: monthly price. Y axis: peak-rate value per dollar.</span>
+  </div>
+
+  <p class="pareto__note">
+    At $5, RouterPlus gives 25x against Vercel's 20x, and no five-hour cap against Vercel's 20% window cap.
+    RouterPlus has paused new sales, so Vercel is the $5 pass open to new buyers today.
+  </p>
+</div>

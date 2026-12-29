@@ -9,7 +9,14 @@
   "categories": {
     "correctness": "error"
   },
-  "ignorePatterns": [".astro/**", "dist/**", "node_modules/**", "vendor/**", "**/*.svg"],
+  "ignorePatterns": [
+    ".astro/**",
+    "dist/**",
+    "node_modules/**",
+    "vendor/**",
+    "**/*.svg",
+    "public/assets/**"
+  ],
   "rules": {
     "eslint/default-param-last": "error",
     "eslint/eqeqeq": ["error", "smart"],
