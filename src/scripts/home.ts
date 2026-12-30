@@ -2,19 +2,20 @@
 // Bundled by Astro from TypeScript; no public JavaScript files are loaded.
 import {
   checkedLabel,
+  parseMalibuDocs,
   parseOpenKodoDocs,
   parseVendorDocs,
   peakState,
   usdLabel,
 } from "@/lib/vendor";
-import type { OpenKodoFacts, VendorFacts } from "@/lib/vendor";
+import type { MalibuFacts, OpenKodoFacts, VendorFacts } from "@/lib/vendor";
 
 import deepseekData from "../data/deepseek.json";
 
 const rateLabel = (v: number): string => "$" + (v >= 0.1 ? v.toFixed(2) : String(+v.toFixed(4)));
 const priceLabel = (v: number): string => "$" + (Number.isInteger(v) ? v : String(v));
 
-type HomepageFacts = VendorFacts & { openkodo: OpenKodoFacts };
+type HomepageFacts = VendorFacts & { openkodo: OpenKodoFacts; malibu: MalibuFacts };
 
 document.querySelectorAll<HTMLElement>("[data-year]").forEach((el) => {
   el.textContent = String(new Date().getFullYear());
@@ -56,6 +57,9 @@ const rateSel = {
   okInput: document.querySelector<HTMLElement>('[data-bind="rate-ok-input"]'),
   okCached: document.querySelector<HTMLElement>('[data-bind="rate-ok-cached"]'),
   okOutput: document.querySelector<HTMLElement>('[data-bind="rate-ok-output"]'),
+  malibuInput: document.querySelector<HTMLElement>('[data-bind="rate-malibu-input"]'),
+  malibuCached: document.querySelector<HTMLElement>('[data-bind="rate-malibu-cached"]'),
+  malibuOutput: document.querySelector<HTMLElement>('[data-bind="rate-malibu-output"]'),
 };
 const rateReset = document.querySelector<HTMLButtonElement>("[data-rate-reset]");
 
@@ -87,6 +91,10 @@ const renderClock = () => {
   if (rateSel.okInput) rateSel.okInput.textContent = rateLabel(r.input);
   if (rateSel.okCached) rateSel.okCached.textContent = rateLabel(r.cached);
   if (rateSel.okOutput) rateSel.okOutput.textContent = rateLabel(r.output);
+  // Malibu Pass counts usage at DeepSeek peak list prices all day.
+  if (rateSel.malibuInput) rateSel.malibuInput.textContent = rateLabel(currentRates.peak.input);
+  if (rateSel.malibuCached) rateSel.malibuCached.textContent = rateLabel(currentRates.peak.cached);
+  if (rateSel.malibuOutput) rateSel.malibuOutput.textContent = rateLabel(currentRates.peak.output);
 };
 
 const hourFromPointer = (clientX: number): number => {
@@ -162,12 +170,29 @@ const tick = () => {
 tick();
 window.setInterval(tick, 30_000);
 
+// Pareto frontier filter: all, frontier, or dominated points.
+const pareto = document.querySelector<HTMLElement>(".pareto");
+const paretoFilters = document.querySelectorAll<HTMLButtonElement>("[data-pareto-filter]");
+paretoFilters.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const filter = btn.dataset.paretoFilter ?? "all";
+    if (pareto) pareto.dataset.filter = filter;
+    paretoFilters.forEach((other) => {
+      const active = other === btn;
+      other.classList.toggle("is-active", active);
+      other.setAttribute("aria-pressed", active ? "true" : "false");
+    });
+  });
+});
+
 // Runtime refresh: re-read the vendor docs, parse, and update the figures.
 const VERCEL_DOC = "https://vercel.com/docs/ai-gateway/token-pass";
 const RP_PASS = "https://routerplus.com/deepseek-pass/";
 const RP_VS = "https://routerplus.com/deepseek-pass/vs-vercel-token-pass/";
 const OK_PLANS = "https://openkodo.ai/api/public/plans";
 const OK_STATUS = "https://openkodo.ai/api/public/status";
+const MALIBU_PASSES = "https://malibu.tech/passes/";
+const MALIBU_STATS = "https://api.malibu.tech/v1/stats/models";
 const STATUS_KEY = "passlens.refreshed";
 const THROTTLE_MS = 10 * 60_000;
 
@@ -189,6 +214,12 @@ const readVercelDirect = async (): Promise<string> => {
   const body = await res.text();
   if (!body.includes("Token Pass")) throw new Error("unexpected reply");
   return body;
+};
+// The passes page sends CORS headers, so a static host can read it directly.
+const readMalibuDirect = async (url: string, accept: string): Promise<string> => {
+  const res = await fetch(url, { headers: { Accept: accept } });
+  if (!res.ok) throw new Error("Malibu answered " + res.status);
+  return res.text();
 };
 const readDoc = async (attempts: (() => Promise<string>)[]): Promise<string> => {
   let last: unknown = new Error("no reader answered");
@@ -213,7 +244,7 @@ const fetchFacts = async (): Promise<HomepageFacts> => {
     () => viaProxy(VERCEL_DOC),
     () => viaJina(VERCEL_DOC),
   ]);
-  const [pass, vs, okPlans, okStatus] = await Promise.all([
+  const [pass, vs, okPlans, okStatus, malibuPass, malibuStats] = await Promise.all([
     readDoc(
       hasLocalRelay ? [() => viaProxy(RP_PASS), () => viaJina(RP_PASS)] : [() => viaJina(RP_PASS)],
     ),
@@ -228,8 +259,21 @@ const fetchFacts = async (): Promise<HomepageFacts> => {
         ? [() => viaProxy(OK_STATUS), () => viaJina(OK_STATUS)]
         : [() => viaJina(OK_STATUS)],
     ),
+    readDoc([
+      () => readMalibuDirect(MALIBU_PASSES, "text/html"),
+      ...(hasLocalRelay ? [() => viaProxy(MALIBU_PASSES)] : []),
+      () => viaJina(MALIBU_PASSES),
+    ]),
+    readDoc([
+      ...(hasLocalRelay ? [() => viaProxy(MALIBU_STATS)] : []),
+      () => viaJina(MALIBU_STATS),
+    ]),
   ]);
-  return { ...parseVendorDocs(vercel, pass, vs), openkodo: parseOpenKodoDocs(okPlans, okStatus) };
+  return {
+    ...parseVendorDocs(vercel, pass, vs),
+    openkodo: parseOpenKodoDocs(okPlans, okStatus),
+    malibu: parseMalibuDocs(malibuPass, malibuStats),
+  };
 };
 
 const setText = (key: string, text: string) => {
@@ -242,7 +286,8 @@ const applyFacts = (facts: HomepageFacts) => {
   const v = facts.vercel;
   const r = facts.routerplus;
   const ok = facts.openkodo;
-  const max = Math.max(v.peakValue, r.peakValue, ok.peakValue);
+  const m = facts.malibu;
+  const max = Math.max(v.peakValue, r.peakValue, ok.peakValue, m.peakValue);
 
   setText("checked", checkedLabel(new Date()));
   setText("vercel-peak", usdLabel(v.peakValue));
@@ -271,6 +316,18 @@ const applyFacts = (facts: HomepageFacts) => {
   setText("openkodo-tps", String(ok.status.throughputTps));
   setText("openkodo-uptime", ok.status.uptime30dPct + "%");
   setText("openkodo-incidents", String(ok.status.incidents90d));
+  setText("malibu-price", priceLabel(m.price));
+  setText("malibu-peak", usdLabel(m.peakValue));
+  setText("malibu-offpeak", usdLabel(m.offPeakValue));
+  setText("malibu-avail", m.soldOut ? "Waitlist" : "Open");
+  setText("malibu-daily-pct", Math.round(m.dailyPct * 100) + "%");
+  setText("malibu-daily", usdLabel(m.peakValue * m.dailyPct));
+  setText("malibu-ttft", String(m.ttftSeconds));
+  setText("malibu-ttft-p95", String(m.ttftP95Seconds));
+  setText("malibu-tps", String(m.throughputTps));
+  setText("malibu-uptime", m.uptime24hPct + "%");
+  setText("malibu-cache", m.cacheHitRatePct + "%");
+  setText("malibu-samples", String(m.sampleCount24h));
 
   document.querySelectorAll<HTMLElement>("[data-bind-width]").forEach((el) => {
     const value =
@@ -278,7 +335,9 @@ const applyFacts = (facts: HomepageFacts) => {
         ? v.peakValue
         : el.dataset.bindWidth === "routerplus"
           ? r.peakValue
-          : ok.peakValue;
+          : el.dataset.bindWidth === "malibu"
+            ? m.peakValue
+            : ok.peakValue;
     el.style.width = ((value / max) * 100).toFixed(1) + "%";
   });
 
@@ -294,6 +353,7 @@ const applyFacts = (facts: HomepageFacts) => {
         vercelLimit: v.offPeakValue,
         routerplusLimit: r.peakValue,
         openkodoLimit: ok.peakValue,
+        malibuLimit: m.peakValue,
       },
     }),
   );

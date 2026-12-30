@@ -38,8 +38,16 @@ describe("peak and off-peak rates", () => {
 });
 
 describe("passes", () => {
-  it("Vercel and RouterPlus cost $5 and OpenKodo Lite costs $4.9", () => {
-    expect(d.passes.map((p) => p.price)).toEqual([5, 5, 4.9]);
+  it("RouterPlus and Vercel cost $5, OpenKodo Lite $4.9 and Malibu Pass $4.99", () => {
+    expect(d.passes.map((p) => p.price)).toEqual([5, 5, 4.9, 4.99]);
+  });
+
+  it("Malibu Pass costs $4.99 for $125 of peak value", () => {
+    const malibu = d.passes.find((p) => p.id === "malibu")!;
+    expect(malibu.peakValue).toBe(125);
+    expect(malibu.offPeakValue).toBe(62.5);
+    expect(malibu.dailyPct).toBe(0.2);
+    expect(valueMultiple(malibu)).toBeCloseTo(125 / 4.99, 6);
   });
 
   it("RouterPlus leads by $25 of peak value", () => {
@@ -71,26 +79,26 @@ describe("passes", () => {
     expect(openkodo.fiveHourPct).toBe(0.1);
     expect(openkodo.sevenDayPct).toBe(0.25);
   });
-
-  it("the larger tiers are ordered by peak value per dollar", () => {
-    const perDollar = d.tiers.map((t) => t.peakValue / t.price).sort((a, b) => b - a);
-    expect(perDollar[0]).toBeGreaterThan(perDollar[1]);
-  });
 });
 
 describe("Pareto frontier", () => {
-  it("marks RouterPlus, OpenKodo Lite and the RouterPlus tiers as non-dominated", () => {
+  it("contains only the four $5 passes", () => {
+    const frontier = passFrontier(d);
+    expect(frontier).toHaveLength(4);
+    expect(frontier.every((p) => p.price <= 5)).toBe(true);
+  });
+
+  it("marks OpenKodo Lite and Malibu Pass as non-dominated", () => {
     const frontier = passFrontier(d);
     const byId = Object.fromEntries(frontier.map((p) => [p.id, p]));
     expect(byId.routerplus.multiple).toBe(25);
     expect(byId.vercel.multiple).toBe(20);
     expect(byId.openkodo.multiple).toBeCloseTo(40 / 4.9, 6);
-    expect(byId.routerplus.onFrontier).toBe(true);
+    expect(byId.malibu.multiple).toBeCloseTo(125 / 4.99, 6);
+    expect(byId.routerplus.onFrontier).toBe(false);
     expect(byId.vercel.onFrontier).toBe(false);
     expect(byId.openkodo.onFrontier).toBe(true);
-    expect(byId["tier-0"].onFrontier).toBe(false);
-    expect(byId["tier-1"].onFrontier).toBe(true);
-    expect(byId["tier-2"].onFrontier).toBe(true);
+    expect(byId.malibu.onFrontier).toBe(true);
   });
 
   it("Vercel $5 is dominated by RouterPlus $5: same price, more value per dollar", () => {

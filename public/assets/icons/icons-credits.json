@@ -24,6 +24,18 @@
     "markUrl": "https://www.deepseek.com/en/"
   },
   {
+    "file": "malibu.svg",
+    "icon": "brand-mark",
+    "name": "Malibu",
+    "kind": "colour",
+    "source": "https://malibu.tech/brand/logo/malibu-app-icon.svg",
+    "author": "Malibu",
+    "licence": "trademark, nominative use",
+    "url": "https://malibu.tech/docs/brand/logo",
+    "trademark": true,
+    "markUrl": "https://malibu.tech/"
+  },
+  {
     "file": "moonshot-ai-icon.svg",
     "icon": "logos:moonshot-ai-icon",
     "name": "Moonshot Ai",

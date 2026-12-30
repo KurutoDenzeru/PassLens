@@ -26,6 +26,8 @@ export interface Pass {
   /** Share of the monthly allowance a 7-day window allows, or null. */
   sevenDayPct?: number | null;
   sevenDayPeakValue?: number | null;
+  /** Share of the monthly allowance a rolling 24-hour window allows, or null. */
+  dailyPct?: number | null;
   availability: string;
   scope: string;
   windowNote: string;
@@ -35,18 +37,6 @@ export interface Pass {
   apiKeys?: number | null;
   precision: string | null;
   overage: string;
-}
-
-export interface Tier {
-  label: string;
-  vendor: string;
-  price: number;
-  peakValue: number;
-  offPeakValue?: number;
-  fiveHourPct: number | null;
-  concurrency?: number | null;
-  rpm?: number | null;
-  src: string;
 }
 
 export interface DeepseekData {
@@ -63,7 +53,6 @@ export interface DeepseekData {
     peakHours: string;
   };
   passes: Pass[];
-  tiers: Tier[];
   exampleMonth: { input: number; cached: number; output: number };
   speed?: Record<string, unknown>;
   sources: Record<string, string>;
@@ -136,21 +125,14 @@ export const paretoFrontier = (items: FrontierInput[]): FrontierPoint[] =>
     return { ...item, multiple, onFrontier: !dominated };
   });
 
-/** The three passes and the larger tiers on one frontier. */
+/** The four $5 passes on one frontier. */
 export const passFrontier = (d: DeepseekData): FrontierPoint[] =>
-  paretoFrontier([
-    ...d.passes.map((p) => ({
+  paretoFrontier(
+    d.passes.map((p) => ({
       id: p.id,
       label: p.label,
       vendor: p.vendor,
       price: p.price,
       peakValue: p.peakValue,
     })),
-    ...d.tiers.map((t, i) => ({
-      id: "tier-" + i,
-      label: t.label,
-      vendor: t.vendor,
-      price: t.price,
-      peakValue: t.peakValue,
-    })),
-  ]);
+  );

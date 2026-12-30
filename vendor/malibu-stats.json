@@ -1,0 +1,66 @@
+{
+  "window_seconds": 86400,
+  "updated_at": "2026-12-30T17:44:27Z",
+  "min_samples": {
+    "uptime": 5,
+    "percentiles": 10
+  },
+  "models": {
+    "deepseek-v4.1-flash-1214": {
+      "ttft_p50_ms": 1990,
+      "ttft_p95_ms": 5793,
+      "decode_tok_per_s_p50": 207.3,
+      "uptime_24h_pct": 99.77,
+      "cache_hit_rate_pct": 95.42,
+      "sample_count_24h": 13039
+    },
+    "deepseek-v4.1-flash-1214-uncensored": {
+      "ttft_p50_ms": 3167,
+      "ttft_p95_ms": 7177,
+      "decode_tok_per_s_p50": 119.3,
+      "uptime_24h_pct": 99.18,
+      "cache_hit_rate_pct": 91.5,
+      "sample_count_24h": 2183
+    },
+    "deepseek-v4.1-flash-uncensored": {
+      "ttft_p50_ms": 2852,
+      "ttft_p95_ms": 6975,
+      "decode_tok_per_s_p50": 156.6,
+      "uptime_24h_pct": 100,
+      "cache_hit_rate_pct": 96.45,
+      "sample_count_24h": 33
+    },
+    "glm-5.3-flash-uncensored": {
+      "ttft_p50_ms": 15122,
+      "ttft_p95_ms": 103972,
+      "decode_tok_per_s_p50": 20.5,
+      "uptime_24h_pct": 61.86,
+      "cache_hit_rate_pct": 74.93,
+      "sample_count_24h": 291
+    },
+    "gpt-6-luna": {
+      "ttft_p50_ms": 3580,
+      "ttft_p95_ms": 8696,
+      "decode_tok_per_s_p50": 303.6,
+      "uptime_24h_pct": 100,
+      "cache_hit_rate_pct": 85.22,
+      "sample_count_24h": 64
+    },
+    "llama-3.2-3b-instruct": {
+      "ttft_p50_ms": null,
+      "ttft_p95_ms": null,
+      "decode_tok_per_s_p50": null,
+      "uptime_24h_pct": 0,
+      "cache_hit_rate_pct": null,
+      "sample_count_24h": 21
+    },
+    "qwen-4-35b-uncensored": {
+      "ttft_p50_ms": 2692,
+      "ttft_p95_ms": 12274,
+      "decode_tok_per_s_p50": 60.6,
+      "uptime_24h_pct": 100,
+      "cache_hit_rate_pct": 60.61,
+      "sample_count_24h": 19
+    }
+  }
+}

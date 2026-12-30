@@ -1,6 +1,6 @@
 ![PassLens](./docs/banner.webp)
 
-🌐 Dynamic comparison of RouterPlus Pass, Vercel Token Pass, and OpenKodo Lite for DeepSeek V4.1 Flash, powered by Astro, TypeScript, React, and Bun.
+🌐 Dynamic comparison of RouterPlus Pass, Vercel Token Pass, OpenKodo Lite, and Malibu Pass for DeepSeek V4.1 Flash, powered by Astro, TypeScript, React, and Bun.
 
 [![Astro](https://shieldcn.dev/badge/Astro-7-ff5d01.svg?variant=branded&size=xs&logo=astro)](https://astro.build/)
 [![TypeScript](https://shieldcn.dev/badge/TypeScript-strict-3178c6.svg?variant=branded&size=xs&logo=typescript)](https://www.typescriptlang.org/)
@@ -54,9 +54,12 @@ Use `bun run lint:fix` and `bun run fmt` to apply supported fixes.
 
 ## 📊 The comparison
 
+The page compares only the four $5 passes.
+
 - RouterPlus Pass costs $5/month for a $125 allowance on DeepSeek V4.1 Flash, with 5 concurrent requests.
 - Vercel Token Pass costs $5/month for a $100 allowance on the same model.
 - OpenKodo Lite costs $4.9/month for a $40 DeepSeek allowance, with 10% per 5h and 25% per 7d caps.
+- Malibu Pass costs $4.99/month for a $125 DeepSeek allowance, with 3 concurrent requests, 30 requests a minute, and a 20% per 24h cap. Round 1 is sold out and Round 2 has a waitlist.
 - Each pass counts usage on its own rate basis, shown in the pass table.
 - RouterPlus bills peak rates all day and uses native FP8 weights with FP4 routed experts.
 - Vercel bills off-peak rates 24/7 and serves the model through Wafer.

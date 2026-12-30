@@ -9,7 +9,7 @@ import type { Pass } from "@/lib/deepseek";
 import { AUTHOR_NAME } from "@/lib/site";
 import { usdLabel } from "@/lib/vendor";
 
-const passes = ["routerplus", "vercel", "openkodo"].map(
+const passes = ["routerplus", "vercel", "openkodo", "malibu"].map(
   (id) => data.passes.find((pass) => pass.id === id)!,
 );
 const maxPeak = Math.max(...passes.map((pass) => pass.peakValue));
@@ -20,12 +20,20 @@ const capLabel = (pass: Pass): string => {
   if (pass.id === "openkodo") {
     return `${Math.round((pass.fiveHourPct ?? 0) * 100)}% / ${Math.round((pass.sevenDayPct ?? 0) * 100)}% caps`;
   }
+  if (pass.id === "malibu") {
+    return `${Math.round((pass.dailyPct ?? 0) * 100)}% daily cap`;
+  }
   return pass.fiveHourPct == null
     ? "no five-hour cap"
     : `${Math.round(pass.fiveHourPct * 100)}% five-hour cap`;
 };
 
-const availability = (pass: Pass): string => (pass.availability.startsWith("Paused") ? "Paused" : "Open");
+const availability = (pass: Pass): string =>
+  pass.availability.startsWith("Paused")
+    ? "Paused"
+    : pass.availability.startsWith("Waitlist")
+      ? "Waitlist"
+      : "Open";
 
 const width = (pass: Pass): number => Math.round((pass.peakValue / maxPeak) * 100);
 ---
@@ -34,8 +42,8 @@ const width = (pass: Pass): number => Math.round((pass.peakValue / maxPeak) * 10
   <div class="wrap">
     <div class="hero-text grid hero__grid">
       <div class="hero__text span-6">
-        <p class="hero__kicker">Analysis · DeepSeek V4.1 Flash 1214 · Three passes from $4.9</p>
-        <h1 id="hero-h">RouterPlus, Vercel, and OpenKodo Lite for DeepSeek</h1>
+        <p class="hero__kicker">Analysis · DeepSeek V4.1 Flash 1214 · Four $5 passes from $4.9</p>
+        <h1 id="hero-h">RouterPlus, Vercel, Malibu, and OpenKodo for DeepSeek</h1>
         <p class="hero__byline">
           By {AUTHOR_NAME} · Updated{" "}
           <time datetime={new Date(data.fetchedAt).toISOString()}>
@@ -43,8 +51,8 @@ const width = (pass: Pass): number => Math.round((pass.peakValue / maxPeak) * 10
           </time>
         </p>
         <p class="hero__lead">
-          RouterPlus gives $125 of DeepSeek usage. Vercel gives $100. OpenKodo Lite gives $40 plus
-          GLM, Kimi, and Hunyuan. All start near $5 a month.
+          RouterPlus and Malibu give $125 of DeepSeek usage for $5 and $4.99. Vercel gives $100.
+          OpenKodo Lite gives $40 plus GLM, Kimi, and Hunyuan. All start near $5 a month.
         </p>
         <div class="btn-row">
           <Button variant="default" href="#passes">Compare the passes</Button>
@@ -88,7 +96,7 @@ const width = (pass: Pass): number => Math.round((pass.peakValue / maxPeak) * 10
                 </div>
                 <Progress value={width(pass)} bindWidth={pass.id} aria-hidden="true" />
                 <p class="hero-compare__note">
-                  <Badge variant={pass.id === "routerplus" ? "muted" : "accent"}>
+                  <Badge variant={pass.id === "routerplus" || pass.id === "malibu" ? "muted" : "accent"}>
                     <span data-bind={`${pass.id}-avail`}>{availability(pass)}</span>
                   </Badge>
                   <span>{capLabel(pass)}</span>

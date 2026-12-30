@@ -10,15 +10,15 @@ const prices = [...new Set(frontier.map((p) => p.price))].sort((a, b) => a - b);
 const yMax = 35;
 const yTicks = [0, 10, 20, 30];
 const nameOf = (p: (typeof frontier)[number]): string =>
-  p.vendor === "OpenKodo"
-    ? "OpenKodo Lite"
-    : p.vendor + (p.label.endsWith(" Plus") ? " Plus" : p.label.endsWith(" Max") ? " Max" : "");
+  p.vendor === "OpenKodo" ? "OpenKodo Lite" : p.label;
 const iconOf = (vendor: string): string =>
   vendor === "Vercel"
     ? "/assets/icons/vercel.svg"
     : vendor === "OpenKodo"
       ? "/assets/icons/openkodo.svg"
-      : "/assets/icons/routerplus.png";
+      : vendor === "Malibu"
+        ? "/assets/icons/malibu.svg"
+        : "/assets/icons/routerplus.png";
 const xPct = (price: number) => ((prices.indexOf(price) + 0.5) / prices.length) * 100;
 const yPct = (multiple: number) => (multiple / yMax) * 100;
 
@@ -39,17 +39,23 @@ const aria =
   ".";
 ---
 
-<div class="pareto">
+<div class="pareto" data-filter="all">
   <div class="pareto__head">
     <div>
       <h3>Pareto frontier</h3>
-      <p>A pass sits on the frontier when no other option is cheaper and gives more per dollar at the same time. Higher and further left is better.</p>
+      <p>The four $5 passes on price and value per dollar. A pass sits on the frontier when no other $5 pass is cheaper and gives more per dollar. Higher and further left is better.</p>
     </div>
     <ul class="pareto__frontier" aria-label="Passes on the frontier">
       {rankedFrontier.map((p) => (
         <li><img src={p.icon} alt="" width="14" height="14" />{p.name} ${p.price} · {p.multipleLabel}</li>
       ))}
     </ul>
+  </div>
+
+  <div class="pareto__filters" role="group" aria-label="Filter Pareto points">
+    <button type="button" class="pareto__filter is-active" data-pareto-filter="all" aria-pressed="true">All</button>
+    <button type="button" class="pareto__filter" data-pareto-filter="frontier" aria-pressed="false">Frontier</button>
+    <button type="button" class="pareto__filter" data-pareto-filter="dominated" aria-pressed="false">Dominated</button>
   </div>
 
   <div class="pareto__plot" role="img" aria-label={aria}>
@@ -75,7 +81,6 @@ const aria =
         ))}
         <path class="pareto__line" d={linePath} vector-effect="non-scaling-stroke" />
       </svg>
-      <span class="pareto__line-label" style={`left:${((onFrontier[1].x + onFrontier[2].x) / 2).toFixed(1)}%;bottom:${yPct(22)}%`}>Pareto frontier</span>
       {points.map((p) => (
         <div
           class={`pareto__point pareto__point--${p.vendor.toLowerCase()} pareto__point--${p.id}${p.onFrontier ? " is-frontier" : " is-dominated"}`}
@@ -87,6 +92,7 @@ const aria =
           <span class="pareto__label">
             <span class="pareto__label-full">{p.name} · {p.multipleLabel}</span>
             <span class="pareto__label-short">${p.price} · {p.multipleLabel}</span>
+            <span class="pareto__label-price">${p.price}</span>
           </span>
         </div>
       ))}
@@ -107,7 +113,8 @@ const aria =
 
   <p class="pareto__note">
     OpenKodo Lite is the cheapest at $4.9 but gives only $40 of DeepSeek usage, about 8x per dollar.
-    RouterPlus gives 25x at $5 and no five-hour cap. New RouterPlus sales are paused, so Vercel and
-    OpenKodo Lite are the passes open to new buyers today.
+    Malibu Pass gives 25x at $4.99 with a 20% daily cap and a waitlist. RouterPlus gives 25x at $5
+    with no five-hour cap, and new sales are paused. Vercel and OpenKodo Lite are open to new
+    buyers today.
   </p>
 </div>

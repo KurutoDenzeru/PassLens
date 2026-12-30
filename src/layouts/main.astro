@@ -35,6 +35,7 @@ const productsId = url("/#products");
 const vercelPass = data.passes.find((p) => p.id === "vercel")!;
 const routerplusPass = data.passes.find((p) => p.id === "routerplus")!;
 const openkodoPass = data.passes.find((p) => p.id === "openkodo")!;
+const malibuPass = data.passes.find((p) => p.id === "malibu")!;
 
 const structured = {
   "@context": "https://schema.org",
@@ -79,6 +80,7 @@ const structured = {
         { "@type": "Thing", name: "RouterPlus Pass" },
         { "@type": "Thing", name: "Vercel Token Pass" },
         { "@type": "Thing", name: "OpenKodo Lite" },
+        { "@type": "Thing", name: "Malibu Pass" },
         { "@type": "Thing", name: "DeepSeek V4.1 Flash 1214" },
       ],
     },
@@ -102,6 +104,7 @@ const structured = {
         { "@type": "Thing", name: "RouterPlus Pass" },
         { "@type": "Thing", name: "Vercel Token Pass" },
         { "@type": "Thing", name: "OpenKodo Lite" },
+        { "@type": "Thing", name: "Malibu Pass" },
         { "@type": "Thing", name: "DeepSeek V4.1 Flash 1214" },
       ],
     },
@@ -109,7 +112,7 @@ const structured = {
       "@type": "ItemList",
       "@id": productsId,
       name: "DeepSeek V4.1 Flash passes compared",
-      numberOfItems: 3,
+      numberOfItems: 4,
       itemListElement: [
         {
           "@type": "ListItem",
@@ -162,14 +165,31 @@ const structured = {
             },
           },
         },
+        {
+          "@type": "ListItem",
+          position: 4,
+          item: {
+            "@type": "Product",
+            name: malibuPass.label,
+            description: malibuPass.scope,
+            brand: { "@type": "Brand", name: malibuPass.vendor },
+            offers: {
+              "@type": "Offer",
+              price: malibuPass.price,
+              priceCurrency: "USD",
+              url: malibuPass.src,
+              availability: "https://schema.org/OutOfStock",
+            },
+          },
+        },
       ],
     },
     {
       "@type": "Dataset",
       "@id": datasetId,
-      name: "RouterPlus Pass, Vercel Token Pass, and OpenKodo Lite for DeepSeek V4.1 Flash 1214",
+      name: "RouterPlus Pass, Vercel Token Pass, OpenKodo Lite, and Malibu Pass for DeepSeek V4.1 Flash 1214",
       description:
-        "Monthly value, 5-hour and 7-day caps, rate limits, speed, cache hit rate and availability for three DeepSeek V4.1 Flash 1214 passes, read from vendor and measured sources.",
+        "Monthly value, window caps, rate limits, speed, cache hit rate and availability for four $5 DeepSeek V4.1 Flash 1214 passes, read from vendor and measured sources.",
       keywords,
       creator: { "@id": organizationId },
       dateModified: modified,
@@ -180,6 +200,7 @@ const structured = {
         "Monthly value at DeepSeek off-peak rates (USD)",
         "Five-hour window cap (USD)",
         "Seven-day window cap (USD)",
+        "Rolling 24-hour cap (USD)",
         "Requests at once",
         "API keys",
         "Requests per minute",
@@ -251,12 +272,12 @@ const structured = {
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="PassLens comparison of RouterPlus Pass, Vercel Token Pass, and OpenKodo Lite for DeepSeek V4.1 Flash 1214" />
+    <meta property="og:image:alt" content="PassLens comparison of RouterPlus Pass, Vercel Token Pass, OpenKodo Lite, and Malibu Pass for DeepSeek V4.1 Flash 1214" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <meta name="twitter:image:alt" content="PassLens comparison of RouterPlus Pass, Vercel Token Pass, and OpenKodo Lite for DeepSeek V4.1 Flash 1214" />
+    <meta name="twitter:image:alt" content="PassLens comparison of RouterPlus Pass, Vercel Token Pass, OpenKodo Lite, and Malibu Pass for DeepSeek V4.1 Flash 1214" />
 
     <link rel="preconnect" href="https://api.fonts.coollabs.io" crossorigin />
     <link

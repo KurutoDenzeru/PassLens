@@ -61,6 +61,35 @@ export interface OpenKodoFacts extends OpenKodoPlansFacts {
   status: OpenKodoStatusFacts;
 }
 
+export interface MalibuPassFacts {
+  price: number;
+  plusPrice: number;
+  peakValue: number;
+  plusPeakValue: number;
+  offPeakValue: number;
+  plusOffPeakValue: number;
+  concurrency: number;
+  plusConcurrency: number;
+  rpm: number;
+  plusRpm: number;
+  dailyPct: number;
+  overage: VendorRates;
+  soldOut: boolean;
+  waitlist: boolean;
+}
+
+export interface MalibuStatsFacts {
+  ttftSeconds: number;
+  ttftP95Seconds: number;
+  throughputTps: number;
+  uptime24hPct: number;
+  cacheHitRatePct: number;
+  sampleCount24h: number;
+  updatedAt: string;
+}
+
+export interface MalibuFacts extends MalibuPassFacts, MalibuStatsFacts {}
+
 export interface VendorFacts {
   vercel: VercelFacts;
   routerplus: RouterPlusFacts;
@@ -336,6 +365,94 @@ export function parseOpenKodoDocs(plansRaw: string, statusRaw: string): OpenKodo
   return {
     ...parseOpenKodoPlans(plansRaw),
     status: parseOpenKodoStatus(statusRaw),
+  };
+}
+
+/** Reads the Malibu passes HTML: Pass and Pass Plus prices, allowances,
+ *  concurrency, rpm, daily cap, overage rates and sold-out state. */
+export function parseMalibuPasses(html: string): MalibuPassFacts {
+  const prices = [...html.matchAll(/<p class="price">\$([\d.]+)<small>a month<\/small><\/p>/g)];
+  const allowances = [...html.matchAll(/<b>\$(\d+)<\/b> of DeepSeek usage at its peak price/g)];
+  const concurrency = [...html.matchAll(/Requests at once<\/dt><dd>(\d+)<\/dd>/g)];
+  const rpm = [...html.matchAll(/Requests a minute<\/dt><dd>(\d+)<\/dd>/g)];
+  const price = need(num(prices[0]?.[1]), "Malibu Pass price");
+  const plusPrice = need(num(prices[1]?.[1]), "Malibu Pass Plus price");
+  const peakValue = need(num(allowances[0]?.[1]), "Malibu Pass allowance");
+  const plusPeakValue = need(num(allowances[1]?.[1]), "Malibu Pass Plus allowance");
+  const passConcurrency = need(num(concurrency[0]?.[1]), "Malibu Pass concurrency");
+  const plusConcurrency = need(num(concurrency[1]?.[1]), "Malibu Pass Plus concurrency");
+  const passRpm = need(num(rpm[0]?.[1]), "Malibu Pass rpm");
+  const plusRpm = need(num(rpm[1]?.[1]), "Malibu Pass Plus rpm");
+  const dailyPct =
+    need(num(html.match(/up to (\d+)% of your month in any 24 hours/)?.[1]), "Malibu daily cap") /
+    100;
+  const overageMatch = html.match(
+    /Pay-as-you-go costs\s*<span[^>]*>\$([\d.]+)<\/span>\s*input,\s*<span[^>]*>\$([\d.]+)<\/span>\s*cached input and\s*<span[^>]*>\$([\d.]+)<\/span>\s*output/,
+  );
+  const overage: VendorRates = {
+    input: need(num(overageMatch?.[1]), "Malibu overage input"),
+    cached: need(num(overageMatch?.[2]), "Malibu overage cached"),
+    output: need(num(overageMatch?.[3]), "Malibu overage output"),
+  };
+  if (price <= 0 || peakValue <= 0 || plusPeakValue <= 0 || dailyPct <= 0) {
+    throw new Error("Malibu figures out of range");
+  }
+  return {
+    price,
+    plusPrice,
+    peakValue,
+    plusPeakValue,
+    offPeakValue: peakValue / 2,
+    plusOffPeakValue: plusPeakValue / 2,
+    concurrency: passConcurrency,
+    plusConcurrency,
+    rpm: passRpm,
+    plusRpm,
+    dailyPct,
+    overage,
+    soldOut: /Round 1 is sold out/i.test(html),
+    waitlist: /waitlist/i.test(html),
+  };
+}
+
+interface RawMalibuModelStats {
+  ttft_p50_ms?: number;
+  ttft_p95_ms?: number;
+  decode_tok_per_s_p50?: number;
+  uptime_24h_pct?: number;
+  cache_hit_rate_pct?: number;
+  sample_count_24h?: number;
+}
+
+interface RawMalibuStats {
+  updated_at?: string;
+  models?: Record<string, RawMalibuModelStats>;
+}
+
+/** Reads Malibu's public 24-hour model stats for DeepSeek V4.1 Flash 1214. */
+export function parseMalibuStats(raw: string): MalibuStatsFacts {
+  const data = parseJsonPayload(raw) as RawMalibuStats;
+  const model = data.models?.["deepseek-v4.1-flash-1214"];
+  if (!model) throw new Error("Malibu stats changed shape: missing DeepSeek 1214");
+  const ms = (value: number | undefined, label: string): number =>
+    need(value != null ? value : null, "Malibu " + label);
+  const seconds = (value: number): number => Math.round(value / 10) / 100;
+  return {
+    ttftSeconds: seconds(ms(model.ttft_p50_ms, "TTFT p50")),
+    ttftP95Seconds: seconds(ms(model.ttft_p95_ms, "TTFT p95")),
+    throughputTps: ms(model.decode_tok_per_s_p50, "throughput"),
+    uptime24hPct: ms(model.uptime_24h_pct, "uptime"),
+    cacheHitRatePct: ms(model.cache_hit_rate_pct, "cache hit rate"),
+    sampleCount24h: ms(model.sample_count_24h, "sample count"),
+    updatedAt: data.updated_at ?? "",
+  };
+}
+
+/** Malibu pass terms plus live 24-hour stats. */
+export function parseMalibuDocs(passHtml: string, statsRaw: string): MalibuFacts {
+  return {
+    ...parseMalibuPasses(passHtml),
+    ...parseMalibuStats(statsRaw),
   };
 }
 

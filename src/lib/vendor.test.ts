@@ -7,6 +7,9 @@ import data from "../data/deepseek.json";
 import type { DeepseekData } from "./deepseek";
 import {
   checkedLabel,
+  parseMalibuDocs,
+  parseMalibuPasses,
+  parseMalibuStats,
   parseOpenKodoDocs,
   parseOpenKodoPlans,
   parseOpenKodoStatus,
@@ -23,6 +26,8 @@ const passMd = fixture("routerplus-pass.md");
 const vsMd = fixture("routerplus-vs-vercel.md");
 const okPlans = fixture("openkodo-plans.json");
 const okStatus = fixture("openkodo-status.json");
+const malibuHtml = fixture("malibu-passes.html");
+const malibuStats = fixture("malibu-stats.json");
 const baked = data as DeepseekData;
 
 describe("parseVercelDocs", () => {
@@ -169,6 +174,63 @@ describe("parseOpenKodoDocs", () => {
         okPlans.replace('"included_credits_micros": 40000000', '"included_credits_micros": 0'),
       ),
     ).toThrow(/out of range/);
+  });
+});
+
+describe("parseMalibuDocs", () => {
+  it("reads Pass and Pass Plus price, allowance, concurrency and rpm", () => {
+    const m = parseMalibuPasses(malibuHtml);
+    expect(m.price).toBe(4.99);
+    expect(m.plusPrice).toBe(9.99);
+    expect(m.peakValue).toBe(125);
+    expect(m.plusPeakValue).toBe(260);
+    expect(m.offPeakValue).toBe(62.5);
+    expect(m.plusOffPeakValue).toBe(130);
+    expect(m.concurrency).toBe(3);
+    expect(m.plusConcurrency).toBe(4);
+    expect(m.rpm).toBe(30);
+    expect(m.plusRpm).toBe(60);
+    expect(m.dailyPct).toBe(0.2);
+    expect(m.overage).toEqual({ input: 0.099, cached: 0.002, output: 0.395 });
+    expect(m.soldOut).toBe(true);
+    expect(m.waitlist).toBe(true);
+  });
+
+  it("reads the 24-hour model stats", () => {
+    const s = parseMalibuStats(malibuStats);
+    expect(s).toEqual({
+      ttftSeconds: 1.99,
+      ttftP95Seconds: 5.79,
+      throughputTps: 207.3,
+      uptime24hPct: 99.77,
+      cacheHitRatePct: 95.42,
+      sampleCount24h: 13039,
+      updatedAt: "2026-12-30T17:44:27Z",
+    });
+  });
+
+  it("agrees with src/data/deepseek.json on Malibu", () => {
+    const parsed = parseMalibuDocs(malibuHtml, malibuStats);
+    const pass = baked.passes.find((p) => p.id === "malibu")!;
+    const speed = (baked.speed as Record<string, Record<string, unknown>>).malibu;
+    expect(parsed.price).toBe(pass.price);
+    expect(parsed.peakValue).toBe(pass.peakValue);
+    expect(parsed.offPeakValue).toBe(pass.offPeakValue);
+    expect(parsed.dailyPct).toBe(pass.dailyPct);
+    expect(parsed.concurrency).toBe(pass.concurrency);
+    expect(parsed.rpm).toBe(pass.rpm);
+    expect(parsed.ttftSeconds).toBe(speed.ttftSeconds);
+    expect(parsed.ttftP95Seconds).toBe(speed.ttftP95Seconds);
+    expect(parsed.throughputTps).toBe(speed.throughputTps);
+    expect(parsed.uptime24hPct).toBe(speed.uptime24hPct);
+    expect(parsed.cacheHitRatePct).toBe(speed.cacheHitRatePct);
+    expect(parsed.sampleCount24h).toBe(speed.sampleCount24h);
+  });
+
+  it("rejects a pass page without the daily cap", () => {
+    expect(() => parseMalibuPasses(malibuHtml.replace(/up to \d+% of your month/g, "x"))).toThrow(
+      /missing/,
+    );
   });
 });
 

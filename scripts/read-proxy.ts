@@ -1,6 +1,6 @@
-// Loopback-only read relay for the vendor docs and OpenKodo JSON endpoints
-// the page reads. RouterPlus and OpenKodo send no CORS header, so the refresh
-// button asks this same-origin route when served by astro dev or scripts/serve.ts.
+// Loopback-only read relay for the vendor docs and JSON endpoints the page
+// reads. RouterPlus, OpenKodo and Malibu stats send no CORS header, so the
+// refresh button asks this same-origin route when served by astro dev or scripts/serve.ts.
 // Fixed to an allow list: the route is never a general proxy.
 import type { IncomingMessage, ServerResponse } from "node:http";
 
@@ -23,6 +23,11 @@ const ALLOWED = new Map<string, { accept: string; type: string }>([
   ],
   [
     "https://openkodo.ai/api/public/status",
+    { accept: "application/json", type: "application/json; charset=utf-8" },
+  ],
+  ["https://malibu.tech/passes/", { accept: "text/html", type: "text/html; charset=utf-8" }],
+  [
+    "https://api.malibu.tech/v1/stats/models",
     { accept: "application/json", type: "application/json; charset=utf-8" },
   ],
 ]);

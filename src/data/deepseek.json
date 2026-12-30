@@ -1,7 +1,7 @@
 {
-  "fetchedAt": "2026-12-29T17:03:45.408Z",
+  "fetchedAt": "2026-12-30T17:44:27.000Z",
   "publishedAt": "2026-12-29T17:03:45.408Z",
-  "checked": "December 29, 2026",
+  "checked": "December 30, 2026",
   "model": {
     "name": "DeepSeek V4.1 Flash 1214",
     "short": "V4.1 Flash 1214",
@@ -82,39 +82,27 @@
       "apiKeys": 5,
       "precision": null,
       "overage": "Requests continue from the 1:1 Wallet at DeepSeek list price. Without wallet credit they stop until renewal. Wallet top-ups run $10 to $500 with no fee."
-    }
-  ],
-  "tiers": [
-    {
-      "label": "Vercel Token Pass Plus",
-      "vendor": "Vercel",
-      "price": 20,
-      "peakValue": 200,
-      "offPeakValue": 100,
-      "fiveHourPct": null,
-      "src": "https://vercel.com/docs/ai-gateway/token-pass"
     },
     {
-      "label": "RouterPlus Pass Plus",
-      "vendor": "RouterPlus",
-      "price": 10,
-      "peakValue": 260,
-      "offPeakValue": 130,
+      "id": "malibu",
+      "label": "Malibu Pass",
+      "short": "Malibu",
+      "vendor": "Malibu",
+      "price": 4.99,
+      "src": "https://malibu.tech/passes/",
+      "peakValue": 125,
+      "offPeakValue": 62.5,
       "fiveHourPct": null,
-      "concurrency": 10,
-      "rpm": 120,
-      "src": "https://routerplus.com/deepseek-pass/"
-    },
-    {
-      "label": "RouterPlus Pass Max",
-      "vendor": "RouterPlus",
-      "price": 50,
-      "peakValue": 1500,
-      "offPeakValue": 750,
-      "fiveHourPct": null,
-      "concurrency": 20,
-      "rpm": 300,
-      "src": "https://routerplus.com/deepseek-pass/"
+      "fiveHourPeakValue": null,
+      "dailyPct": 0.2,
+      "availability": "Waitlist for Round 2. Round 1 is sold out.",
+      "scope": "Covers DeepSeek V4.1 Flash 1214 only. Includes 100 free requests a day on selected models.",
+      "windowNote": "Up to 20% of the month in any 24 hours ($25 on Pass). No five-hour or weekly limit.",
+      "concurrency": 3,
+      "rpm": 30,
+      "tpm": null,
+      "precision": "FP8",
+      "overage": "Pay-as-you-go is off by default. When enabled, $0.099 input, $0.002 cached input and $0.395 output per 1M tokens. Without credit, requests stop until renewal."
     }
   ],
   "exampleMonth": {
@@ -123,7 +111,21 @@
     "output": 65
   },
   "speed": {
-    "checked": "December 29, 2026",
+    "checked": "December 30, 2026",
+    "malibu": {
+      "ttftSeconds": 1.99,
+      "ttftP95Seconds": 5.79,
+      "throughputTps": 207.3,
+      "uptime24hPct": 99.77,
+      "cacheHitRatePct": 95.42,
+      "sampleCount24h": 13039,
+      "updatedAt": "2026-12-30T17:44:27Z",
+      "route": "Malibu Router, DeepSeek V4.1 Flash 1214",
+      "hosting": "Malibu Router routed stock model, non-TEE",
+      "quantization": "FP8",
+      "source": "https://api.malibu.tech/v1/stats/models",
+      "modelSource": "https://malibu.tech/models/deepseek-v4.1-flash-1214/"
+    },
     "vercel": {
       "latencySeconds": 0.8,
       "throughputTps": 185,
@@ -170,6 +172,16 @@
     }
   },
   "sources": {
+    "malibu": "https://malibu.tech/passes/",
+    "malibuPlansApi": "https://api.malibu.tech/v1/plans",
+    "malibuStats": "https://api.malibu.tech/v1/stats/models",
+    "malibuModel": "https://malibu.tech/models/deepseek-v4.1-flash-1214/",
+    "malibuPrivacy": "https://malibu.tech/privacy/",
+    "malibuTrust": "https://malibu.tech/trust/",
+    "malibuCaching": "https://malibu.tech/docs/guides/sticky-conversations",
+    "malibuChat": "https://malibu.tech/docs/api/chat-completions",
+    "malibuStatusDocs": "https://malibu.tech/docs/status",
+    "malibuBrand": "https://malibu.tech/docs/brand/logo",
     "vercel": "https://vercel.com/docs/ai-gateway/token-pass",
     "vercelChangelog": "https://vercel.com/changelog/token-pass-now-starts-at-5-for-up-to-100-in-tokens",
     "vercelWafer": "https://vercel.com/ai-gateway/models/providers/wafer",

@@ -7,12 +7,14 @@ const example = data.exampleMonth;
 const vercel = data.passes.find((pass) => pass.id === "vercel")!;
 const routerplus = data.passes.find((pass) => pass.id === "routerplus")!;
 const openkodo = data.passes.find((pass) => pass.id === "openkodo")!;
+const malibu = data.passes.find((pass) => pass.id === "malibu")!;
 const figures = {
   peak: model.ratesPeak,
   off: model.ratesOffPeak,
   vercelLimit: vercel.offPeakValue,
   routerplusLimit: routerplus.peakValue,
   openkodoLimit: openkodo.peakValue,
+  malibuLimit: malibu.peakValue,
 };
 ---
 

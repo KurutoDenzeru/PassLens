@@ -23,7 +23,7 @@ const hours = Array.from({ length: 24 }, (_, hour) => ({
         <div class="section-head">
           <h2 id="method-h">Pass comparison method</h2>
         </div>
-        <p class="method-lead">The three passes read DeepSeek list prices on different bases.</p>
+        <p class="method-lead">The four passes read DeepSeek list prices on different bases.</p>
         <MethodFaq client:load />
       </div>
       <div class="span-8 start-5">
@@ -43,6 +43,7 @@ const hours = Array.from({ length: 24 }, (_, hour) => ({
                 <TableHead scope="col">RouterPlus<span>peak, all day</span></TableHead>
                 <TableHead scope="col">Vercel<span>off-peak, 24/7</span></TableHead>
                 <TableHead scope="col">OpenKodo<span>list price</span></TableHead>
+                <TableHead scope="col">Malibu<span>peak, all day</span></TableHead>
               </TableRow>
             </TableHeader>
             <TableBody>
@@ -52,6 +53,7 @@ const hours = Array.from({ length: 24 }, (_, hour) => ({
                 <TableCell data-bind="rate-peak-input">$0.30</TableCell>
                 <TableCell data-bind="rate-off-input">$0.15</TableCell>
                 <TableCell data-bind="rate-ok-input">$0.15</TableCell>
+                <TableCell data-bind="rate-malibu-input">$0.30</TableCell>
               </TableRow>
               <TableRow>
                 <TableHead scope="row">Cached</TableHead>
@@ -59,6 +61,7 @@ const hours = Array.from({ length: 24 }, (_, hour) => ({
                 <TableCell data-bind="rate-peak-cached">$0.006</TableCell>
                 <TableCell data-bind="rate-off-cached">$0.003</TableCell>
                 <TableCell data-bind="rate-ok-cached">$0.003</TableCell>
+                <TableCell data-bind="rate-malibu-cached">$0.006</TableCell>
               </TableRow>
               <TableRow>
                 <TableHead scope="row">Output</TableHead>
@@ -66,6 +69,7 @@ const hours = Array.from({ length: 24 }, (_, hour) => ({
                 <TableCell data-bind="rate-peak-output">$1.20</TableCell>
                 <TableCell data-bind="rate-off-output">$0.60</TableCell>
                 <TableCell data-bind="rate-ok-output">$0.60</TableCell>
+                <TableCell data-bind="rate-malibu-output">$1.20</TableCell>
               </TableRow>
             </TableBody>
           </Table>

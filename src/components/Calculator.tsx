@@ -12,6 +12,7 @@ export interface CalcFigures {
   vercelLimit: number;
   routerplusLimit: number;
   openkodoLimit: number;
+  malibuLimit: number;
 }
 
 type Axis = "input" | "cached" | "output";
@@ -76,6 +77,13 @@ export function Calculator({
       icon: "/assets/icons/openkodo.svg",
       bill: peakBill,
       limit: fig.openkodoLimit,
+    },
+    {
+      id: "malibu",
+      label: "Malibu Pass",
+      icon: "/assets/icons/malibu.svg",
+      bill: peakBill,
+      limit: fig.malibuLimit,
     },
   ];
 
@@ -151,8 +159,8 @@ export function Calculator({
         </ul>
 
         <p className="calc__basis">
-          RouterPlus and OpenKodo compare the peak bill with their $125 and $40 allowances. Vercel
-          compares the off-peak bill with $50.
+          RouterPlus and Malibu compare the peak bill with their $125 allowances. OpenKodo compares
+          the peak bill with $40. Vercel compares the off-peak bill with $50.
         </p>
       </div>
     </div>
